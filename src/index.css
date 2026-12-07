@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-bg-base: #0A0B0E;
+  --color-bg-surface: #12141A;
+  --color-bg-elevated: #181B23;
+  --color-bg-hover: #1E222D;
+  --color-border-subtle: #232836;
+  --color-border-strong: #32384A;
+
+  --color-lime: #B8FF2E;
+  --color-lime-dim: #9AE018;
+  --color-violet: #7C5CFF;
+  --color-cyan: #38BDF8;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    background-color: #0A0B0E;
+    color: #F4F6FB;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0A0B0E;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #232836;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #32384A;
+  }
+}
+
+.rq-card {
+  background-color: #12141A;
+  border: 1px solid #232836;
+  border-radius: 1rem;
+}
+
+.rq-card-elevated {
+  background-color: #181B23;
+  border: 1px solid #2A3040;
+  border-radius: 1rem;
+}
+
+.rq-glow-lime {
+  box-shadow: 0 0 28px -8px rgba(184, 255, 46, 0.25);
+}
+
+.rq-glow-violet {
+  box-shadow: 0 0 32px -8px rgba(124, 92, 255, 0.28);
+}
+
+.rq-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
