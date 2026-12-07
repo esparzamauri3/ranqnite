@@ -1,21 +1,47 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+function cleanEnv(val: unknown): string {
+  if (typeof val !== 'string') return '';
+  return val.trim().replace(/^["']|["']$/g, '');
+}
 
-export const isSupabaseConfigured = Boolean(
-  supabaseUrl &&
-    supabaseAnonKey &&
-    !supabaseUrl.includes('your-project-ref') &&
-    !supabaseAnonKey.includes('your-public-anon-key')
+function isValidHttpUrl(val: string): boolean {
+  try {
+    const parsed = new URL(val);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+const rawUrl = cleanEnv(
+  import.meta.env.VITE_SUPABASE_URL || import.meta.env.NEXT_PUBLIC_SUPABASE_URL
+);
+const rawAnonKey = cleanEnv(
+  import.meta.env.VITE_SUPABASE_ANON_KEY || import.meta.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 );
 
-export const supabase: SupabaseClient | null = isSupabaseConfigured
-  ? createClient(supabaseUrl!, supabaseAnonKey!, {
+export const isSupabaseConfigured = Boolean(
+  rawUrl &&
+    rawAnonKey &&
+    isValidHttpUrl(rawUrl) &&
+    !rawUrl.includes('your-project-ref') &&
+    !rawAnonKey.includes('your-public-anon-key')
+);
+
+let client: SupabaseClient | null = null;
+if (isSupabaseConfigured) {
+  try {
+    client = createClient(rawUrl, rawAnonKey, {
       auth: {
         autoRefreshToken: true,
         persistSession: true,
         detectSessionInUrl: true,
       },
-    })
-  : null;
+    });
+  } catch {
+    client = null;
+  }
+}
+
+export const supabase: SupabaseClient | null = client;
