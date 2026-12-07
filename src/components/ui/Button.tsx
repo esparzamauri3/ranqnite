@@ -1,11 +1,13 @@
 import React from 'react';
+import { motion, type HTMLMotionProps } from 'framer-motion';
 import { Loader2 } from 'lucide-react';
 
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'children'> {
   variant?: 'primary' | 'secondary' | 'violet' | 'ghost' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   loading?: boolean;
   icon?: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -19,30 +21,36 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const base =
-    'inline-flex items-center justify-center gap-2 font-medium rounded-xl transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8FF2E]/60 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer';
+    'relative inline-flex items-center justify-center gap-2 font-medium rounded-full transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer select-none';
 
   const variants: Record<NonNullable<ButtonProps['variant']>, string> = {
-    primary: 'bg-[#B8FF2E] text-[#0A0B0E] hover:bg-[#C6FF52] active:scale-[0.99] font-semibold',
-    secondary: 'bg-[#181B23] text-[#F4F6FB] border border-[#2A3040] hover:bg-[#1F2430] hover:border-[#394156]',
-    violet: 'bg-[#7C5CFF] text-white hover:bg-[#8B6FFF] active:scale-[0.99] font-semibold',
-    ghost: 'bg-transparent text-[#A5ADBE] hover:text-white hover:bg-[#181B23]',
-    danger: 'bg-rose-500/15 text-rose-400 border border-rose-500/30 hover:bg-rose-500/25',
+    primary:
+      'bg-white text-black hover:bg-zinc-200 font-semibold shadow-[0_0_24px_rgba(255,255,255,0.16)]',
+    secondary:
+      'bg-[#141416] text-white border border-[#2E2E34] hover:bg-[#1E1E22] hover:border-zinc-500',
+    violet:
+      'bg-zinc-900 text-white border border-white/25 hover:bg-zinc-800 hover:border-white/50 font-semibold',
+    ghost: 'bg-transparent text-zinc-400 hover:text-white hover:bg-white/8',
+    danger: 'bg-zinc-900 text-zinc-200 border border-zinc-600 hover:bg-zinc-800 hover:text-white',
   };
 
   const sizes: Record<NonNullable<ButtonProps['size']>, string> = {
-    sm: 'h-8 px-3 text-xs',
-    md: 'h-10 px-4 text-sm',
-    lg: 'h-11 px-5 text-sm',
+    sm: 'h-9 px-3.5 text-xs',
+    md: 'h-11 px-5 text-sm',
+    lg: 'h-12 px-6 text-sm',
   };
 
   return (
-    <button
+    <motion.button
+      whileHover={disabled || loading ? undefined : { y: -1 }}
+      whileTap={disabled || loading ? undefined : { scale: 0.96 }}
+      transition={{ type: 'spring', stiffness: 450, damping: 28 }}
       className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
       disabled={disabled || loading}
       {...props}
     >
       {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : icon}
       {children}
-    </button>
+    </motion.button>
   );
 };

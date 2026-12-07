@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, MailCheck } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
@@ -26,13 +26,13 @@ export const ForgotPasswordPage: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0A0B0E] px-4 py-12 rq-grid-bg">
+    <div className="flex min-h-screen items-center justify-center bg-[#000000] px-4 py-12 rq-grid-bg">
       <div className="w-full max-w-md rq-card p-6 sm:p-8 shadow-2xl">
         <Link to="/" className="inline-block">
           <RanqniteLogo size="md" />
         </Link>
         <h1 className="mt-5 font-display text-2xl font-bold text-white">Recuperar contraseña</h1>
-        <p className="mt-1.5 text-xs text-[#9CA3B8]">
+        <p className="mt-1.5 text-xs text-[#A1A1AA]">
           Introduce tu correo electrónico y te enviaremos un enlace seguro para restablecer tu acceso.
         </p>
 
@@ -49,14 +49,14 @@ export const ForgotPasswordPage: React.FC = () => {
               </div>
             )}
             <div>
-              <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5">Correo electrónico</label>
+              <label className="block text-xs font-medium text-[#D4D4D8] mb-1.5">Correo electrónico</label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="gamer@ranqnite.gg"
-                className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3.5 text-sm text-white focus:border-[#B8FF2E]/60 focus:outline-none"
+                className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3.5 text-sm text-white focus:border-[#FFFFFF]/60 focus:outline-none"
               />
             </div>
             <Button type="submit" variant="primary" className="w-full" loading={loading}>
@@ -67,7 +67,7 @@ export const ForgotPasswordPage: React.FC = () => {
 
         <Link
           to="/login"
-          className="mt-6 inline-flex items-center gap-1.5 text-xs text-[#8E96AD] hover:text-white"
+          className="mt-6 inline-flex items-center gap-1.5 text-xs text-[#A1A1AA] hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Volver al inicio de sesión
         </Link>

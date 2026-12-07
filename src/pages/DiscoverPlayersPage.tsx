@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+﻿import React, { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Check, Compass, Filter, MessageSquare, Mic, Search, UserPlus } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
@@ -79,7 +79,7 @@ export const DiscoverPlayersPage: React.FC = () => {
       <div className="space-y-5">
         <div>
           <h1 className="font-display text-2xl font-bold text-white">Descubrir jugadores</h1>
-          <p className="text-xs text-[#9CA3B8]">
+          <p className="text-xs text-[#A1A1AA]">
             Encuentra compañeros compatibles por juego, región, idioma, plataforma y estilo competitivo.
           </p>
         </div>
@@ -88,12 +88,12 @@ export const DiscoverPlayersPage: React.FC = () => {
         <div className="rq-card p-4 space-y-3">
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative flex-1 min-w-[220px]">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7B839B]" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#71717A]" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Buscar por nombre de usuario..."
-                className="h-9 w-full rounded-xl border border-[#232836] bg-[#0D0F14] pl-9 pr-3 text-xs text-white focus:border-[#B8FF2E]/60 focus:outline-none"
+                className="h-9 w-full rounded-xl border border-[#222226] bg-[#08080A] pl-9 pr-3 text-xs text-white focus:border-[#FFFFFF]/60 focus:outline-none"
               />
             </div>
             <Button variant="ghost" size="sm" onClick={clearFilters} icon={<Filter className="h-3.5 w-3.5" />}>
@@ -102,21 +102,21 @@ export const DiscoverPlayersPage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <select value={gameFilter} onChange={(e) => setGameFilter(e.target.value)} className="h-9 rounded-xl border border-[#232836] bg-[#0D0F14] px-2.5 text-xs text-white">
+            <select value={gameFilter} onChange={(e) => setGameFilter(e.target.value)} className="h-9 rounded-xl border border-[#222226] bg-[#08080A] px-2.5 text-xs text-white">
               <option value="all">Todos los juegos</option>
               {games.map((g) => (
                 <option key={g.id} value={g.slug}>{g.name}</option>
               ))}
             </select>
 
-            <select value={regionFilter} onChange={(e) => setRegionFilter(e.target.value)} className="h-9 rounded-xl border border-[#232836] bg-[#0D0F14] px-2.5 text-xs text-white">
+            <select value={regionFilter} onChange={(e) => setRegionFilter(e.target.value)} className="h-9 rounded-xl border border-[#222226] bg-[#08080A] px-2.5 text-xs text-white">
               <option value="all">Todas las regiones</option>
               {regions.map((r) => (
                 <option key={r} value={r}>{r}</option>
               ))}
             </select>
 
-            <select value={languageFilter} onChange={(e) => setLanguageFilter(e.target.value)} className="h-9 rounded-xl border border-[#232836] bg-[#0D0F14] px-2.5 text-xs text-white">
+            <select value={languageFilter} onChange={(e) => setLanguageFilter(e.target.value)} className="h-9 rounded-xl border border-[#222226] bg-[#08080A] px-2.5 text-xs text-white">
               <option value="all">Todos los idiomas</option>
               <option value="es">Español</option>
               <option value="en">English</option>
@@ -124,7 +124,7 @@ export const DiscoverPlayersPage: React.FC = () => {
               <option value="fr">Français</option>
             </select>
 
-            <select value={platformFilter} onChange={(e) => setPlatformFilter(e.target.value)} className="h-9 rounded-xl border border-[#232836] bg-[#0D0F14] px-2.5 text-xs text-white">
+            <select value={platformFilter} onChange={(e) => setPlatformFilter(e.target.value)} className="h-9 rounded-xl border border-[#222226] bg-[#08080A] px-2.5 text-xs text-white">
               <option value="all">Todas las plataformas</option>
               <option value="PC">PC</option>
               <option value="PlayStation">PlayStation</option>
@@ -132,21 +132,21 @@ export const DiscoverPlayersPage: React.FC = () => {
               <option value="Nintendo Switch">Nintendo Switch</option>
             </select>
 
-            <select value={availabilityFilter} onChange={(e) => setAvailabilityFilter(e.target.value)} className="h-9 rounded-xl border border-[#232836] bg-[#0D0F14] px-2.5 text-xs text-white">
+            <select value={availabilityFilter} onChange={(e) => setAvailabilityFilter(e.target.value)} className="h-9 rounded-xl border border-[#222226] bg-[#08080A] px-2.5 text-xs text-white">
               <option value="all">Cualquier disponibilidad</option>
               <option value="looking_for_squad">Buscando equipo</option>
               <option value="online">En línea</option>
               <option value="in_game">En partida</option>
             </select>
 
-            <select value={micFilter} onChange={(e) => setMicFilter(e.target.value)} className="h-9 rounded-xl border border-[#232836] bg-[#0D0F14] px-2.5 text-xs text-white">
+            <select value={micFilter} onChange={(e) => setMicFilter(e.target.value)} className="h-9 rounded-xl border border-[#222226] bg-[#08080A] px-2.5 text-xs text-white">
               <option value="all">Micrófono (todos)</option>
               <option value="always">Siempre</option>
               <option value="sometimes">A veces</option>
               <option value="no_mic">Sin micrófono</option>
             </select>
 
-            <select value={playstyleFilter} onChange={(e) => setPlaystyleFilter(e.target.value)} className="h-9 rounded-xl border border-[#232836] bg-[#0D0F14] px-2.5 text-xs text-white">
+            <select value={playstyleFilter} onChange={(e) => setPlaystyleFilter(e.target.value)} className="h-9 rounded-xl border border-[#222226] bg-[#08080A] px-2.5 text-xs text-white">
               <option value="all">Cualquier estilo</option>
               <option value="competitive">Competitivo</option>
               <option value="tactical">Táctico</option>
@@ -154,7 +154,7 @@ export const DiscoverPlayersPage: React.FC = () => {
               <option value="chill">Relajado / Chill</option>
             </select>
 
-            <select value={rankTierFilter} onChange={(e) => setRankTierFilter(e.target.value)} className="h-9 rounded-xl border border-[#232836] bg-[#0D0F14] px-2.5 text-xs text-white">
+            <select value={rankTierFilter} onChange={(e) => setRankTierFilter(e.target.value)} className="h-9 rounded-xl border border-[#222226] bg-[#08080A] px-2.5 text-xs text-white">
               <option value="all">Nivel Ranqnite (todos)</option>
               <option value="Legend">Legend</option>
               <option value="Champion">Champion</option>
@@ -184,46 +184,46 @@ export const DiscoverPlayersPage: React.FC = () => {
               const isFriend = friendIds.includes(player.id);
               const primaryGame = player.games[0];
               return (
-                <div key={player.id} className="rq-card p-5 flex flex-col justify-between gap-4 hover:border-[#32384A] transition-colors">
+                <div key={player.id} className="rq-card p-5 flex flex-col justify-between gap-4 hover:border-[#3F3F46] transition-colors">
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <Link to={`/profile/${player.username}`} className="flex items-center gap-3 min-w-0">
                         <Avatar src={player.avatarUrl} name={player.displayName} size="lg" status={player.availability} />
                         <div className="min-w-0">
-                          <h2 className="truncate font-display text-base font-bold text-white hover:text-[#B8FF2E]">
+                          <h2 className="truncate font-display text-base font-bold text-white hover:text-[#FFFFFF]">
                             {player.displayName}
                           </h2>
-                          <p className="text-xs text-[#8E96AD]">@{player.username} • {player.region}</p>
+                          <p className="text-xs text-[#A1A1AA]">@{player.username} • {player.region}</p>
                         </div>
                       </Link>
                       <RankBadge tier={player.rankTier} level={player.level} />
                     </div>
 
-                    <p className="mt-3 line-clamp-2 text-xs text-[#CBD5E1]">{player.bio}</p>
+                    <p className="mt-3 line-clamp-2 text-xs text-[#D4D4D8]">{player.bio}</p>
 
                     <div className="mt-3.5 flex flex-wrap items-center gap-1.5 text-[11px]">
                       {primaryGame && (
                         <GameBadge gameSlug={primaryGame.gameSlug} gameName={`${primaryGame.gameName} • ${primaryGame.inGameRank}`} size="xs" />
                       )}
-                      <span className="rounded-lg border border-[#232836] bg-[#161922] px-2.5 py-1 text-[#CBD5E1]">
+                      <span className="rounded-lg border border-[#222226] bg-[#121214] px-2.5 py-1 text-[#D4D4D8]">
                         {player.platforms.join(', ')}
                       </span>
-                      <span className="rounded-lg border border-[#232836] bg-[#161922] px-2.5 py-1 text-[#CBD5E1] inline-flex items-center gap-1">
-                        <Mic className="h-3 w-3 text-[#7C5CFF]" />
+                      <span className="rounded-lg border border-[#222226] bg-[#121214] px-2.5 py-1 text-[#D4D4D8] inline-flex items-center gap-1">
+                        <Mic className="h-3 w-3 text-[#FFFFFF]" />
                         {player.micPreference === 'always' ? 'Micrófono' : player.micPreference === 'sometimes' ? 'Mic ocasional' : 'Sin mic'}
                       </span>
-                      <span className="rounded-lg border border-[#232836] bg-[#161922] px-2.5 py-1 uppercase text-[#9CA3B8]">
+                      <span className="rounded-lg border border-[#222226] bg-[#121214] px-2.5 py-1 uppercase text-[#A1A1AA]">
                         {player.languages.join(' / ')}
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 border-t border-[#232836] pt-3.5">
+                  <div className="flex flex-wrap items-center gap-2 border-t border-[#222226] pt-3.5">
                     <Button
                       variant={isFriend ? 'secondary' : 'primary'}
                       size="sm"
                       onClick={() => sendFriendRequest(player.id)}
-                      icon={isFriend ? <Check className="h-3.5 w-3.5 text-[#B8FF2E]" /> : <UserPlus className="h-3.5 w-3.5" />}
+                      icon={isFriend ? <Check className="h-3.5 w-3.5 text-[#FFFFFF]" /> : <UserPlus className="h-3.5 w-3.5" />}
                     >
                       {isFriend ? 'Amigos' : 'Agregar'}
                     </Button>
@@ -238,7 +238,7 @@ export const DiscoverPlayersPage: React.FC = () => {
                     >
                       Invitar / Chat
                     </Button>
-                    <Link to={`/profile/${player.username}`} className="ml-auto text-xs font-medium text-[#B8FF2E] hover:underline">
+                    <Link to={`/profile/${player.username}`} className="ml-auto text-xs font-medium text-[#FFFFFF] hover:underline">
                       Ver perfil
                     </Link>
                   </div>

@@ -33,7 +33,7 @@ export const RankBadge: React.FC<RankBadgeProps> = ({
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full font-mono font-semibold border ${
-        size === 'sm' ? 'px-2 py-0.5 text-[11px]' : 'px-3 py-1 text-xs'
+        size === 'sm' ? 'px-2.5 py-0.5 text-[11px]' : 'px-3 py-1 text-xs'
       }`}
       style={{
         color: cfg.color,
@@ -43,7 +43,7 @@ export const RankBadge: React.FC<RankBadgeProps> = ({
     >
       <Icon className={size === 'sm' ? 'h-3 w-3' : 'h-3.5 w-3.5'} />
       {showLabel && <span>{tier}</span>}
-      {level !== undefined && <span className="opacity-80">Lv.{level}</span>}
+      {level !== undefined && <span className="opacity-75">Lv.{level}</span>}
     </span>
   );
 };
@@ -74,32 +74,27 @@ export const RankProgressCard: React.FC<RankProgressCardProps> = ({ xp, compact 
           <div>
             <div className="flex items-center gap-2">
               <span className="font-display font-bold text-white">{current.tier}</span>
-              <span className="text-xs font-mono text-[#9CA3B8]">Nivel {level}</span>
+              <span className="text-xs font-mono text-zinc-400">Nivel {level}</span>
             </div>
-            <p className="text-xs text-[#9CA3B8]">{xp.toLocaleString()} XP acumulados</p>
+            <p className="text-xs text-zinc-400">{xp.toLocaleString()} XP acumulados</p>
           </div>
         </div>
         {next && (
           <div className="text-right">
-            <span className="text-[11px] uppercase tracking-wider text-[#7B839B]">Siguiente</span>
-            <p className="text-xs font-semibold" style={{ color: next.color }}>
-              {next.tier}
-            </p>
+            <span className="text-[11px] uppercase tracking-wider text-zinc-500">Siguiente</span>
+            <p className="text-xs font-semibold text-white">{next.tier}</p>
           </div>
         )}
       </div>
 
       <div className="mt-3.5">
-        <div className="h-2 w-full overflow-hidden rounded-full bg-[#1C202B]">
+        <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-900">
           <div
-            className="h-full rounded-full transition-all duration-500"
-            style={{
-              width: `${progressPercent}%`,
-              background: `linear-gradient(90deg, ${current.color}, #B8FF2E)`,
-            }}
+            className="h-full rounded-full transition-all duration-500 bg-gradient-to-r from-zinc-400 to-white"
+            style={{ width: `${progressPercent}%` }}
           />
         </div>
-        <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#8E96AD]">
+        <div className="mt-1.5 flex items-center justify-between text-[11px] text-zinc-400">
           <span>{progressPercent}%</span>
           <span>{next ? `Faltan ${xpToNext.toLocaleString()} XP` : 'Rango máximo alcanzado'}</span>
         </div>

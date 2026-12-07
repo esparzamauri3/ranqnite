@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   Ban,
@@ -84,18 +84,18 @@ export const ProfilePage: React.FC = () => {
       <div className="space-y-5">
         {/* Profile Header Card */}
         <div className="rq-card overflow-hidden">
-          <div className="h-28 bg-gradient-to-r from-[#1E2433] via-[#171A24] to-[#23193A] border-b border-[#232836]" />
+          <div className="h-28 bg-gradient-to-r from-[#1E2433] via-[#171A24] to-[#23193A] border-b border-[#222226]" />
           <div className="p-5 sm:p-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-14">
               <div className="flex items-end gap-4">
-                <Avatar src={profile.avatarUrl} name={profile.displayName} size="xl" status={profile.availability} className="ring-4 ring-[#12141A] rounded-full" />
+                <Avatar src={profile.avatarUrl} name={profile.displayName} size="xl" status={profile.availability} className="ring-4 ring-[#0B0B0C] rounded-full" />
                 <div className="pb-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <h1 className="font-display text-2xl font-extrabold text-white">{profile.displayName}</h1>
-                    {profile.isVerified && <CheckCircle2 className="h-5 w-5 text-[#B8FF2E]" />}
+                    {profile.isVerified && <CheckCircle2 className="h-5 w-5 text-[#FFFFFF]" />}
                     <RankBadge tier={profile.rankTier} level={profile.level} size="md" />
                   </div>
-                  <p className="text-xs text-[#8E96AD]">
+                  <p className="text-xs text-[#A1A1AA]">
                     @{profile.username} • {canSeeRegion ? profile.region : 'Región privada'} • Reputación {profile.reputationScore}%
                   </p>
                 </div>
@@ -112,7 +112,7 @@ export const ProfilePage: React.FC = () => {
                       variant={isFriend ? 'secondary' : 'primary'}
                       size="sm"
                       onClick={() => sendFriendRequest(profile.id)}
-                      icon={isFriend ? <Check className="h-3.5 w-3.5 text-[#B8FF2E]" /> : <UserPlus className="h-3.5 w-3.5" />}
+                      icon={isFriend ? <Check className="h-3.5 w-3.5 text-[#FFFFFF]" /> : <UserPlus className="h-3.5 w-3.5" />}
                     >
                       {isFriend ? 'Amigos' : 'Agregar amigo'}
                     </Button>
@@ -159,47 +159,47 @@ export const ProfilePage: React.FC = () => {
               </div>
             </div>
 
-            {profile.bio && <p className="mt-4 text-sm text-[#CBD5E1] max-w-2xl">{profile.bio}</p>}
+            {profile.bio && <p className="mt-4 text-sm text-[#D4D4D8] max-w-2xl">{profile.bio}</p>}
 
             {/* Quick metadata */}
-            <div className="mt-4 flex flex-wrap gap-2 text-xs text-[#9CA3B8]">
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#232836] bg-[#161922] px-3 py-1">
-                <Globe className="h-3.5 w-3.5 text-[#38BDF8]" /> Idiomas: {profile.languages.join(', ').toUpperCase()}
+            <div className="mt-4 flex flex-wrap gap-2 text-xs text-[#A1A1AA]">
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#222226] bg-[#121214] px-3 py-1">
+                <Globe className="h-3.5 w-3.5 text-[#D4D4D8]" /> Idiomas: {profile.languages.join(', ').toUpperCase()}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#232836] bg-[#161922] px-3 py-1">
-                <Gamepad2 className="h-3.5 w-3.5 text-[#B8FF2E]" /> {profile.platforms.join(', ')}
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#222226] bg-[#121214] px-3 py-1">
+                <Gamepad2 className="h-3.5 w-3.5 text-[#FFFFFF]" /> {profile.platforms.join(', ')}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#232836] bg-[#161922] px-3 py-1">
-                <Mic className="h-3.5 w-3.5 text-[#7C5CFF]" /> {profile.micPreference === 'always' ? 'Usa micrófono' : 'Mic opcional'}
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#222226] bg-[#121214] px-3 py-1">
+                <Mic className="h-3.5 w-3.5 text-[#FFFFFF]" /> {profile.micPreference === 'always' ? 'Usa micrófono' : 'Mic opcional'}
               </span>
             </div>
 
             {/* Social Stats */}
             {canSeeStats ? (
-              <div className="mt-5 grid grid-cols-2 sm:grid-cols-5 gap-3 border-t border-[#232836] pt-4 text-center">
+              <div className="mt-5 grid grid-cols-2 sm:grid-cols-5 gap-3 border-t border-[#222226] pt-4 text-center">
                 <div>
                   <p className="font-mono text-lg font-bold text-white">{profile.xp.toLocaleString()}</p>
-                  <p className="text-[11px] text-[#8E96AD]">Puntos XP</p>
+                  <p className="text-[11px] text-[#A1A1AA]">Puntos XP</p>
                 </div>
                 <div>
                   <p className="font-mono text-lg font-bold text-white">{profile.friendsCount}</p>
-                  <p className="text-[11px] text-[#8E96AD]">Amigos</p>
+                  <p className="text-[11px] text-[#A1A1AA]">Amigos</p>
                 </div>
                 <div>
                   <p className="font-mono text-lg font-bold text-white">{profile.followersCount}</p>
-                  <p className="text-[11px] text-[#8E96AD]">Seguidores</p>
+                  <p className="text-[11px] text-[#A1A1AA]">Seguidores</p>
                 </div>
                 <div>
                   <p className="font-mono text-lg font-bold text-white">{profile.clipsCount}</p>
-                  <p className="text-[11px] text-[#8E96AD]">Clips</p>
+                  <p className="text-[11px] text-[#A1A1AA]">Clips</p>
                 </div>
                 <div>
                   <p className="font-mono text-lg font-bold text-white">{profile.mapsCount}</p>
-                  <p className="text-[11px] text-[#8E96AD]">Mapas</p>
+                  <p className="text-[11px] text-[#A1A1AA]">Mapas</p>
                 </div>
               </div>
             ) : (
-              <p className="mt-4 text-xs text-[#7B839B] italic">Estadísticas visibles solo para amigos.</p>
+              <p className="mt-4 text-xs text-[#71717A] italic">Estadísticas visibles solo para amigos.</p>
             )}
           </div>
         </div>
@@ -207,7 +207,7 @@ export const ProfilePage: React.FC = () => {
         <RankProgressCard xp={profile.xp} />
 
         {/* Profile Tabs */}
-        <div className="flex gap-2 border-b border-[#232836] pb-3">
+        <div className="flex gap-2 border-b border-[#222226] pb-3">
           {[
             { id: 'posts', label: `Publicaciones (${userPosts.length})` },
             { id: 'games', label: `Juegos y Rangos (${profile.games.length})` },
@@ -218,8 +218,8 @@ export const ProfilePage: React.FC = () => {
               onClick={() => setTab(tItem.id as typeof tab)}
               className={`rounded-xl px-3.5 py-1.5 text-xs font-medium cursor-pointer ${
                 tab === tItem.id
-                  ? 'bg-[#B8FF2E] text-[#0A0B0E] font-semibold'
-                  : 'bg-[#12141A] text-[#A5ADBE] border border-[#232836] hover:text-white'
+                  ? 'bg-[#FFFFFF] text-[#000000] font-semibold'
+                  : 'bg-[#0B0B0C] text-[#A5ADBE] border border-[#222226] hover:text-white'
               }`}
             >
               {tItem.label}
@@ -230,7 +230,7 @@ export const ProfilePage: React.FC = () => {
         {tab === 'posts' && (
           <div className="space-y-4">
             {userPosts.length === 0 ? (
-              <div className="rq-card p-8 text-center text-xs text-[#8E96AD]">Este jugador aún no tiene publicaciones.</div>
+              <div className="rq-card p-8 text-center text-xs text-[#A1A1AA]">Este jugador aún no tiene publicaciones.</div>
             ) : (
               userPosts.map((p) => <PostCard key={p.id} post={p} />)
             )}
@@ -240,12 +240,12 @@ export const ProfilePage: React.FC = () => {
         {tab === 'games' && (
           <div className="grid gap-3 sm:grid-cols-2">
             {profile.games.map((ug) => (
-              <Link key={ug.id} to={`/games/${ug.gameSlug}`} className="rq-card p-4 flex items-center justify-between hover:border-[#32384A]">
+              <Link key={ug.id} to={`/games/${ug.gameSlug}`} className="rq-card p-4 flex items-center justify-between hover:border-[#3F3F46]">
                 <div>
                   <GameBadge gameSlug={ug.gameSlug} gameName={ug.gameName} size="sm" />
-                  <p className="mt-1.5 text-xs text-[#8E96AD]">{ug.platform} • {ug.hoursPlayed ?? 0}h jugadas</p>
+                  <p className="mt-1.5 text-xs text-[#A1A1AA]">{ug.platform} • {ug.hoursPlayed ?? 0}h jugadas</p>
                 </div>
-                <span className="rounded-lg border border-[#B8FF2E]/30 bg-[#B8FF2E]/10 px-3 py-1 font-mono text-xs font-semibold text-[#B8FF2E]">
+                <span className="rounded-lg border border-[#FFFFFF]/30 bg-[#FFFFFF]/10 px-3 py-1 font-mono text-xs font-semibold text-[#FFFFFF]">
                   {ug.inGameRank}
                 </span>
               </Link>
@@ -257,7 +257,7 @@ export const ProfilePage: React.FC = () => {
           <div className="grid gap-3 sm:grid-cols-3">
             {profile.badges.map((badge) => (
               <div key={badge} className="rq-card p-4 flex items-center gap-3">
-                <Shield className="h-5 w-5 text-[#B8FF2E]" />
+                <Shield className="h-5 w-5 text-[#FFFFFF]" />
                 <span className="text-xs font-semibold text-white">{badge}</span>
               </div>
             ))}

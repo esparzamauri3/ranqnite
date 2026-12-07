@@ -18,10 +18,10 @@ const SIZE_CLASSES: Record<NonNullable<AvatarProps['size']>, string> = {
 };
 
 const STATUS_COLORS: Record<AvailabilityStatus, string> = {
-  online: 'bg-emerald-400',
-  looking_for_squad: 'bg-[#B8FF2E]',
-  in_game: 'bg-[#7C5CFF]',
-  offline: 'bg-slate-500',
+  online: 'bg-white',
+  looking_for_squad: 'bg-white ring-2 ring-white/40',
+  in_game: 'bg-zinc-400',
+  offline: 'bg-zinc-700',
 };
 
 export const Avatar: React.FC<AvatarProps> = ({
@@ -44,19 +44,19 @@ export const Avatar: React.FC<AvatarProps> = ({
         <img
           src={src}
           alt={name}
-          className={`${SIZE_CLASSES[size]} rounded-full object-cover border border-[#2A3040] bg-[#181B23]`}
+          className={`${SIZE_CLASSES[size]} rounded-full object-cover border border-zinc-700 bg-zinc-900 grayscale`}
           loading="lazy"
         />
       ) : (
         <div
-          className={`${SIZE_CLASSES[size]} flex items-center justify-center rounded-full border border-[#2A3040] bg-gradient-to-br from-[#1F2433] to-[#13161E] font-display font-bold text-[#E2E8F0]`}
+          className={`${SIZE_CLASSES[size]} flex items-center justify-center rounded-full border border-zinc-700 bg-gradient-to-br from-zinc-800 to-zinc-950 font-display font-bold text-white`}
         >
           {initials}
         </div>
       )}
       {status && (
         <span
-          className={`absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full ring-2 ring-[#12141A] ${STATUS_COLORS[status]}`}
+          className={`absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full ring-2 ring-black ${STATUS_COLORS[status]}`}
           title={status}
         />
       )}

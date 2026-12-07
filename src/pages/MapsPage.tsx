@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Copy, MapPin, Plus, Star } from 'lucide-react';
 import { useAppData } from '../contexts/AppDataContext';
 import { useToast } from '../contexts/ToastContext';
@@ -46,7 +46,7 @@ export const MapsPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="font-display text-2xl font-bold text-white">Mapas y Códigos Creativos</h1>
-            <p className="text-xs text-[#9CA3B8]">
+            <p className="text-xs text-[#A1A1AA]">
               Descubre islas de Fortnite y mapas comunitarios valorados por jugadores.
             </p>
           </div>
@@ -71,7 +71,7 @@ export const MapsPage: React.FC = () => {
           {maps.map((m) => (
             <div key={m.id} className="rq-card overflow-hidden flex flex-col justify-between">
               <div>
-                <div className={`h-28 bg-gradient-to-br ${m.coverGradient} p-4 flex items-start justify-between border-b border-[#232836]`}>
+                <div className={`h-28 bg-gradient-to-br ${m.coverGradient} p-4 flex items-start justify-between border-b border-[#222226]`}>
                   <GameBadge gameSlug={m.gameSlug} gameName={m.gameName} size="xs" />
                   <span className="inline-flex items-center gap-1 rounded-full bg-black/50 px-2.5 py-0.5 text-xs font-semibold text-amber-300">
                     <Star className="h-3 w-3 fill-amber-300" /> {m.rating.toFixed(1)}
@@ -79,11 +79,11 @@ export const MapsPage: React.FC = () => {
                 </div>
                 <div className="p-4">
                   <h2 className="font-display text-base font-bold text-white">{m.name}</h2>
-                  <p className="mt-1 text-xs text-[#8E96AD]">Por @{m.creator.username}</p>
-                  <p className="mt-2 text-xs text-[#CBD5E1] line-clamp-2">{m.description}</p>
+                  <p className="mt-1 text-xs text-[#A1A1AA]">Por @{m.creator.username}</p>
+                  <p className="mt-2 text-xs text-[#D4D4D8] line-clamp-2">{m.description}</p>
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {m.tags.map((tag) => (
-                      <span key={tag} className="rounded-md border border-[#232836] bg-[#161922] px-2 py-0.5 text-[10px] text-[#9CA3B8]">
+                      <span key={tag} className="rounded-md border border-[#222226] bg-[#121214] px-2 py-0.5 text-[10px] text-[#A1A1AA]">
                         {tag}
                       </span>
                     ))}
@@ -91,8 +91,8 @@ export const MapsPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between border-t border-[#232836] px-4 py-3">
-                <div className="flex items-center gap-1.5 font-mono text-xs font-semibold text-[#B8FF2E]">
+              <div className="flex items-center justify-between border-t border-[#222226] px-4 py-3">
+                <div className="flex items-center gap-1.5 font-mono text-xs font-semibold text-[#FFFFFF]">
                   <MapPin className="h-3.5 w-3.5" />
                   <span>{m.code}</span>
                 </div>
@@ -110,32 +110,32 @@ export const MapsPage: React.FC = () => {
         <form onSubmit={handleCreate} className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-medium text-[#CBD5E1] mb-1">Videojuego</label>
-              <select value={gameSlug} onChange={(e) => setGameSlug(e.target.value)} className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3 text-sm text-white">
+              <label className="block text-xs font-medium text-[#D4D4D8] mb-1">Videojuego</label>
+              <select value={gameSlug} onChange={(e) => setGameSlug(e.target.value)} className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3 text-sm text-white">
                 {games.filter((g) => g.supportsCreativeMaps).map((g) => (
                   <option key={g.id} value={g.slug}>{g.name}</option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#CBD5E1] mb-1">Código del mapa *</label>
-              <input required value={code} onChange={(e) => setCode(e.target.value)} placeholder="4829-1034-9912" className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3 font-mono text-sm text-white" />
+              <label className="block text-xs font-medium text-[#D4D4D8] mb-1">Código del mapa *</label>
+              <input required value={code} onChange={(e) => setCode(e.target.value)} placeholder="4829-1034-9912" className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3 font-mono text-sm text-white" />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#CBD5E1] mb-1">Nombre del mapa *</label>
-            <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="ej. Vortex Aim & Piece Control" className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3 text-sm text-white" />
+            <label className="block text-xs font-medium text-[#D4D4D8] mb-1">Nombre del mapa *</label>
+            <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="ej. Vortex Aim & Piece Control" className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3 text-sm text-white" />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#CBD5E1] mb-1">Etiquetas (separadas por coma)</label>
-            <input value={tagsRaw} onChange={(e) => setTagsRaw(e.target.value)} className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3 text-sm text-white" />
+            <label className="block text-xs font-medium text-[#D4D4D8] mb-1">Etiquetas (separadas por coma)</label>
+            <input value={tagsRaw} onChange={(e) => setTagsRaw(e.target.value)} className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3 text-sm text-white" />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#CBD5E1] mb-1">Descripción</label>
-            <textarea rows={3} value={description} onChange={(e) => setDescription(e.target.value)} className="w-full rounded-xl border border-[#232836] bg-[#0D0F14] p-3 text-sm text-white" />
+            <label className="block text-xs font-medium text-[#D4D4D8] mb-1">Descripción</label>
+            <textarea rows={3} value={description} onChange={(e) => setDescription(e.target.value)} className="w-full rounded-xl border border-[#222226] bg-[#08080A] p-3 text-sm text-white" />
           </div>
 
           <div className="flex justify-end gap-2">

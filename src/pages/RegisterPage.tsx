@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, ShieldCheck, UserPlus } from 'lucide-react';
@@ -47,14 +47,14 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0A0B0E] px-4 py-12 rq-grid-bg">
+    <div className="flex min-h-screen items-center justify-center bg-[#000000] px-4 py-12 rq-grid-bg">
       <div className="w-full max-w-md rq-card p-6 sm:p-8 shadow-2xl">
         <div className="flex flex-col items-center text-center">
           <Link to="/">
             <RanqniteLogo size="lg" />
           </Link>
           <h1 className="mt-5 font-display text-2xl font-bold text-white">{t('auth.registerTitle')}</h1>
-          <p className="mt-1.5 text-xs text-[#9CA3B8]">{t('auth.registerSubtitle')}</p>
+          <p className="mt-1.5 text-xs text-[#A1A1AA]">{t('auth.registerSubtitle')}</p>
         </div>
 
         {!isSupabaseReady && (
@@ -78,9 +78,9 @@ export const RegisterPage: React.FC = () => {
         </div>
 
         <div className="my-5 flex items-center gap-3">
-          <div className="h-px flex-1 bg-[#232836]" />
-          <span className="text-[11px] uppercase tracking-wider text-[#7B839B]">o con tu correo</span>
-          <div className="h-px flex-1 bg-[#232836]" />
+          <div className="h-px flex-1 bg-[#222226]" />
+          <span className="text-[11px] uppercase tracking-wider text-[#71717A]">o con tu correo</span>
+          <div className="h-px flex-1 bg-[#222226]" />
         </div>
 
         {errorMsg && (
@@ -91,18 +91,18 @@ export const RegisterPage: React.FC = () => {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5">{t('auth.email')}</label>
+            <label className="block text-xs font-medium text-[#D4D4D8] mb-1.5">{t('auth.email')}</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="tu@correo.com"
-              className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3.5 text-sm text-white focus:border-[#B8FF2E]/60 focus:outline-none"
+              className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3.5 text-sm text-white focus:border-[#FFFFFF]/60 focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5">{t('auth.password')}</label>
+            <label className="block text-xs font-medium text-[#D4D4D8] mb-1.5">{t('auth.password')}</label>
             <input
               type="password"
               required
@@ -110,36 +110,36 @@ export const RegisterPage: React.FC = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Mínimo 8 caracteres"
-              className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3.5 text-sm text-white focus:border-[#B8FF2E]/60 focus:outline-none"
+              className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3.5 text-sm text-white focus:border-[#FFFFFF]/60 focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5">Confirmar contraseña</label>
+            <label className="block text-xs font-medium text-[#D4D4D8] mb-1.5">Confirmar contraseña</label>
             <input
               type="password"
               required
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Repite tu contraseña"
-              className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3.5 text-sm text-white focus:border-[#B8FF2E]/60 focus:outline-none"
+              className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3.5 text-sm text-white focus:border-[#FFFFFF]/60 focus:outline-none"
             />
           </div>
 
-          <div className="rounded-xl border border-[#232836] bg-[#0D0F14] px-3 py-2.5 text-[11px] text-[#8E96AD] flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-[#B8FF2E] shrink-0" />
+          <div className="rounded-xl border border-[#222226] bg-[#08080A] px-3 py-2.5 text-[11px] text-[#A1A1AA] flex items-center gap-2">
+            <ShieldCheck className="h-4 w-4 text-[#FFFFFF] shrink-0" />
             <span>Protección anti-bots activa: verificación de correo requerida en Supabase Auth.</span>
           </div>
 
-          <label className="flex items-start gap-2.5 text-xs text-[#9CA3B8] cursor-pointer">
+          <label className="flex items-start gap-2.5 text-xs text-[#A1A1AA] cursor-pointer">
             <input
               type="checkbox"
               checked={acceptPolicy}
               onChange={(e) => setAcceptPolicy(e.target.checked)}
-              className="mt-0.5 rounded border-[#32384A] bg-[#0D0F14]"
+              className="mt-0.5 rounded border-[#3F3F46] bg-[#08080A]"
             />
             <span>
               Acepto las normas de comunidad segura de Ranqnite y la{' '}
-              <Link to="/privacy" className="text-[#B8FF2E] hover:underline">
+              <Link to="/privacy" className="text-[#FFFFFF] hover:underline">
                 Política de Privacidad
               </Link>.
             </span>
@@ -150,9 +150,9 @@ export const RegisterPage: React.FC = () => {
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-xs text-[#8E96AD]">
+        <p className="mt-6 text-center text-xs text-[#A1A1AA]">
           {t('auth.hasAccount')}{' '}
-          <Link to="/login" className="font-semibold text-[#B8FF2E] hover:underline">
+          <Link to="/login" className="font-semibold text-[#FFFFFF] hover:underline">
             {t('common.signIn')}
           </Link>
         </p>

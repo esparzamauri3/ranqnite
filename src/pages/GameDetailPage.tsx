@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Gamepad2, MapPin, Trophy, Users, Video } from 'lucide-react';
 import { useAppData } from '../contexts/AppDataContext';
@@ -24,14 +24,14 @@ export const GameDetailPage: React.FC = () => {
   return (
     <AppShell>
       <div className="space-y-5">
-        <Link to="/games" className="inline-flex items-center gap-1.5 text-xs text-[#8E96AD] hover:text-white">
+        <Link to="/games" className="inline-flex items-center gap-1.5 text-xs text-[#A1A1AA] hover:text-white">
           <ArrowLeft className="h-3.5 w-3.5" /> Volver al catálogo
         </Link>
 
         <div className="rq-card overflow-hidden">
-          <div className="relative h-40 border-b border-[#232836]">
-            <img src={game.coverUrl} alt="" className="h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#12141A] via-[#12141A]/40 to-transparent" />
+          <div className="relative h-40 border-b border-[#222226]">
+            <img src={game.coverUrl} alt="" className="h-full w-full object-cover grayscale contrast-125" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0C] via-[#0B0B0C]/40 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 flex flex-wrap items-end justify-between gap-4">
               <div className="flex items-center gap-4">
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-black/70 backdrop-blur-md p-2.5">
@@ -39,7 +39,7 @@ export const GameDetailPage: React.FC = () => {
                 </div>
                 <div>
                   <h1 className="font-display text-3xl font-extrabold text-white">{game.name}</h1>
-                  <p className="text-xs text-[#CBD5E1]">
+                  <p className="text-xs text-[#D4D4D8]">
                     {game.genre} • {game.publisher}
                   </p>
                 </div>
@@ -47,20 +47,20 @@ export const GameDetailPage: React.FC = () => {
               <div className="flex gap-3 text-xs">
                 <div className="rounded-xl border border-white/10 bg-black/50 backdrop-blur-sm px-4 py-2 text-center">
                   <p className="font-mono text-base font-bold text-white">{gamePlayers.length}</p>
-                  <p className="text-[#9CA3B8]">Jugadores</p>
+                  <p className="text-[#A1A1AA]">Jugadores</p>
                 </div>
                 <div className="rounded-xl border border-white/10 bg-black/50 backdrop-blur-sm px-4 py-2 text-center">
-                  <p className="font-mono text-base font-bold text-[#B8FF2E]">{gameSquads.length}</p>
-                  <p className="text-[#9CA3B8]">Equipos</p>
+                  <p className="font-mono text-base font-bold text-[#FFFFFF]">{gameSquads.length}</p>
+                  <p className="text-[#A1A1AA]">Equipos</p>
                 </div>
               </div>
             </div>
           </div>
-          <div className="px-6 py-3 text-xs text-[#9CA3B8]">{game.description}</div>
+          <div className="px-6 py-3 text-xs text-[#A1A1AA]">{game.description}</div>
         </div>
 
         {/* Sub-navigation */}
-        <div className="flex flex-wrap gap-2 border-b border-[#232836] pb-3">
+        <div className="flex flex-wrap gap-2 border-b border-[#222226] pb-3">
           {[
             { id: 'overview', label: 'Actividad y Comunidades', icon: Gamepad2 },
             { id: 'players', label: `Jugadores (${gamePlayers.length})`, icon: Users },
@@ -75,8 +75,8 @@ export const GameDetailPage: React.FC = () => {
                 onClick={() => setTab(item.id as typeof tab)}
                 className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-medium cursor-pointer ${
                   tab === item.id
-                    ? 'bg-[#B8FF2E] text-[#0A0B0E] font-semibold'
-                    : 'bg-[#12141A] text-[#A5ADBE] border border-[#232836] hover:text-white'
+                    ? 'bg-[#FFFFFF] text-[#000000] font-semibold'
+                    : 'bg-[#0B0B0C] text-[#A5ADBE] border border-[#222226] hover:text-white'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -91,9 +91,9 @@ export const GameDetailPage: React.FC = () => {
             {gameCommunities.length > 0 && (
               <div className="grid gap-3 sm:grid-cols-2">
                 {gameCommunities.map((c) => (
-                  <Link key={c.id} to={`/communities/${c.slug}`} className="rq-card p-4 hover:border-[#32384A]">
+                  <Link key={c.id} to={`/communities/${c.slug}`} className="rq-card p-4 hover:border-[#3F3F46]">
                     <h3 className="font-display text-sm font-bold text-white">{c.name}</h3>
-                    <p className="mt-1 text-xs text-[#9CA3B8] line-clamp-2">{c.description}</p>
+                    <p className="mt-1 text-xs text-[#A1A1AA] line-clamp-2">{c.description}</p>
                   </Link>
                 ))}
               </div>
@@ -120,12 +120,12 @@ export const GameDetailPage: React.FC = () => {
           ) : (
             <div className="grid gap-3 sm:grid-cols-2">
               {gamePlayers.map((pl) => (
-                <Link key={pl.id} to={`/profile/${pl.username}`} className="rq-card p-4 flex items-center justify-between hover:border-[#32384A]">
+                <Link key={pl.id} to={`/profile/${pl.username}`} className="rq-card p-4 flex items-center justify-between hover:border-[#3F3F46]">
                   <div className="flex items-center gap-3">
                     <Avatar name={pl.displayName} size="md" status={pl.availability} />
                     <div>
                       <p className="font-display text-sm font-bold text-white">{pl.displayName}</p>
-                      <p className="text-xs text-[#8E96AD]">{pl.region}</p>
+                      <p className="text-xs text-[#A1A1AA]">{pl.region}</p>
                     </div>
                   </div>
                   <RankBadge tier={pl.rankTier} level={pl.level} />
@@ -145,13 +145,13 @@ export const GameDetailPage: React.FC = () => {
           ) : (
             <div className="space-y-3">
               {gameSquads.map((sq) => (
-                <Link key={sq.id} to="/squads" className="block rq-card p-4 hover:border-[#32384A]">
-                  <div className="flex justify-between text-xs text-[#B8FF2E] font-semibold">
+                <Link key={sq.id} to="/squads" className="block rq-card p-4 hover:border-[#3F3F46]">
+                  <div className="flex justify-between text-xs text-[#FFFFFF] font-semibold">
                     <span>{sq.mode}</span>
                     <span>{sq.currentPlayers}/{sq.playersNeeded}</span>
                   </div>
                   <p className="mt-1 font-display text-sm font-bold text-white">{sq.title}</p>
-                  <p className="text-xs text-[#8E96AD]">{sq.region} • Rango {sq.desiredRank}</p>
+                  <p className="text-xs text-[#A1A1AA]">{sq.region} • Rango {sq.desiredRank}</p>
                 </Link>
               ))}
             </div>
@@ -170,8 +170,8 @@ export const GameDetailPage: React.FC = () => {
               {gameMaps.map((m) => (
                 <div key={m.id} className="rq-card p-4">
                   <p className="font-display text-sm font-bold text-white">{m.name}</p>
-                  <p className="mt-1 font-mono text-xs text-[#B8FF2E]">{m.code}</p>
-                  <p className="mt-1.5 text-xs text-[#9CA3B8]">{m.description}</p>
+                  <p className="mt-1 font-mono text-xs text-[#FFFFFF]">{m.code}</p>
+                  <p className="mt-1.5 text-xs text-[#A1A1AA]">{m.description}</p>
                 </div>
               ))}
             </div>
@@ -190,7 +190,7 @@ export const GameDetailPage: React.FC = () => {
               {gameClips.map((c) => (
                 <div key={c.id} className="rq-card p-4">
                   <p className="font-display text-sm font-bold text-white">{c.title}</p>
-                  <p className="mt-1 text-xs text-[#8E96AD]">@{c.author.username} • {c.viewsCount} vistas</p>
+                  <p className="mt-1 text-xs text-[#A1A1AA]">@{c.author.username} • {c.viewsCount} vistas</p>
                 </div>
               ))}
             </div>

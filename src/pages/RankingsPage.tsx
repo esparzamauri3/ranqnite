@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+﻿import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Award, Calendar, Crown, History, Trophy } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
@@ -39,14 +39,14 @@ export const RankingsPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="font-display text-2xl font-bold text-white flex items-center gap-2">
-              <Trophy className="h-6 w-6 text-[#B8FF2E]" /> Rankings y Progresión Ranqnite
+              <Trophy className="h-6 w-6 text-[#FFFFFF]" /> Rankings y Progresión Ranqnite
             </h1>
-            <p className="text-xs text-[#9CA3B8]">
+            <p className="text-xs text-[#A1A1AA]">
               Clasificación de comunidad validada en servidor, separada de los rangos competitivos propios de cada juego.
             </p>
           </div>
           {activeSeason && (
-            <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#7C5CFF]/40 bg-[#7C5CFF]/15 px-3 py-1.5 text-xs font-medium text-[#C4B5FD]">
+            <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#FFFFFF]/40 bg-[#FFFFFF]/15 px-3 py-1.5 text-xs font-medium text-[#E4E4E7]">
               <Calendar className="h-3.5 w-3.5" /> {activeSeason.name}
             </span>
           )}
@@ -63,12 +63,12 @@ export const RankingsPage: React.FC = () => {
                 key={r.tier}
                 className={`rounded-xl border p-2.5 text-center ${
                   currentProfile?.rankTier === r.tier
-                    ? 'border-[#B8FF2E] bg-[#B8FF2E]/10'
-                    : 'border-[#232836] bg-[#0D0F14]'
+                    ? 'border-[#FFFFFF] bg-[#FFFFFF]/10'
+                    : 'border-[#222226] bg-[#08080A]'
                 }`}
               >
                 <RankBadge tier={r.tier} size="sm" />
-                <p className="mt-1.5 font-mono text-[10px] text-[#8E96AD]">{r.minXp.toLocaleString()} XP</p>
+                <p className="mt-1.5 font-mono text-[10px] text-[#A1A1AA]">{r.minXp.toLocaleString()} XP</p>
               </div>
             ))}
           </div>
@@ -88,8 +88,8 @@ export const RankingsPage: React.FC = () => {
                 onClick={() => setScope(item.id as LeaderboardScope)}
                 className={`rounded-xl px-3.5 py-1.5 text-xs font-medium cursor-pointer ${
                   scope === item.id
-                    ? 'bg-[#B8FF2E] text-[#0A0B0E] font-semibold'
-                    : 'bg-[#12141A] text-[#A5ADBE] border border-[#232836]'
+                    ? 'bg-[#FFFFFF] text-[#000000] font-semibold'
+                    : 'bg-[#0B0B0C] text-[#A5ADBE] border border-[#222226]'
                 }`}
               >
                 {item.label}
@@ -101,7 +101,7 @@ export const RankingsPage: React.FC = () => {
             <select
               value={selectedGame}
               onChange={(e) => setSelectedGame(e.target.value)}
-              className="h-9 rounded-xl border border-[#232836] bg-[#12141A] px-3 text-xs text-white"
+              className="h-9 rounded-xl border border-[#222226] bg-[#0B0B0C] px-3 text-xs text-white"
             >
               {games.map((g) => (
                 <option key={g.id} value={g.slug}>{g.name}</option>
@@ -113,7 +113,7 @@ export const RankingsPage: React.FC = () => {
             <select
               value={selectedRegion}
               onChange={(e) => setSelectedRegion(e.target.value)}
-              className="h-9 rounded-xl border border-[#232836] bg-[#12141A] px-3 text-xs text-white"
+              className="h-9 rounded-xl border border-[#222226] bg-[#0B0B0C] px-3 text-xs text-white"
             >
               <option value="all">Todas</option>
               <option value="LATAM Norte">LATAM Norte</option>
@@ -128,27 +128,27 @@ export const RankingsPage: React.FC = () => {
         {/* Leaderboard Table */}
         <div className="rq-card overflow-hidden">
           {rankedPlayers.length === 0 ? (
-            <div className="p-8 text-center text-xs text-[#8E96AD]">
+            <div className="p-8 text-center text-xs text-[#A1A1AA]">
               Todavía no hay jugadores registrados en esta clasificación.
             </div>
           ) : (
-          <div className="divide-y divide-[#232836]">
+          <div className="divide-y divide-[#222226]">
             {rankedPlayers.map((pl, idx) => (
               <Link
                 key={pl.id}
                 to={`/profile/${pl.username}`}
-                className="flex items-center justify-between gap-4 px-5 py-3.5 hover:bg-[#161922] transition-colors"
+                className="flex items-center justify-between gap-4 px-5 py-3.5 hover:bg-[#121214] transition-colors"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <span
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold ${
                       idx === 0
-                        ? 'bg-[#B8FF2E] text-[#0A0B0E]'
+                        ? 'bg-[#FFFFFF] text-[#000000]'
                         : idx === 1
-                        ? 'bg-slate-300 text-[#0A0B0E]'
+                        ? 'bg-slate-300 text-[#000000]'
                         : idx === 2
-                        ? 'bg-amber-500/80 text-[#0A0B0E]'
-                        : 'bg-[#181B23] text-[#8E96AD]'
+                        ? 'bg-amber-500/80 text-[#000000]'
+                        : 'bg-[#141416] text-[#A1A1AA]'
                     }`}
                   >
                     {idx === 0 ? <Crown className="h-3.5 w-3.5" /> : `#${idx + 1}`}
@@ -156,7 +156,7 @@ export const RankingsPage: React.FC = () => {
                   <Avatar src={pl.avatarUrl} name={pl.displayName} size="sm" status={pl.availability} />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-white">{pl.displayName}</p>
-                    <p className="truncate text-[11px] text-[#8E96AD]">
+                    <p className="truncate text-[11px] text-[#A1A1AA]">
                       @{pl.username} • {pl.region} • {pl.games[0]?.gameName} ({pl.games[0]?.inGameRank})
                     </p>
                   </div>
@@ -178,16 +178,16 @@ export const RankingsPage: React.FC = () => {
         <div className="grid gap-4 md:grid-cols-2">
           <div className="rq-card p-5">
             <h3 className="flex items-center gap-2 font-display text-sm font-bold text-white mb-3">
-              <Award className="h-4 w-4 text-[#B8FF2E]" /> Logros de comunidad
+              <Award className="h-4 w-4 text-[#FFFFFF]" /> Logros de comunidad
             </h3>
             <div className="space-y-2.5">
               {achievements.map((ach) => (
-                <div key={ach.id} className="rounded-xl border border-[#232836] bg-[#0D0F14] p-3 flex items-center justify-between">
+                <div key={ach.id} className="rounded-xl border border-[#222226] bg-[#08080A] p-3 flex items-center justify-between">
                   <div>
                     <p className="text-xs font-semibold text-white">{ach.name}</p>
-                    <p className="text-[11px] text-[#8E96AD]">{ach.description}</p>
+                    <p className="text-[11px] text-[#A1A1AA]">{ach.description}</p>
                   </div>
-                  <span className="font-mono text-xs font-bold text-[#B8FF2E]">+{ach.xpReward} XP</span>
+                  <span className="font-mono text-xs font-bold text-[#FFFFFF]">+{ach.xpReward} XP</span>
                 </div>
               ))}
             </div>
@@ -195,16 +195,16 @@ export const RankingsPage: React.FC = () => {
 
           <div className="rq-card p-5">
             <h3 className="flex items-center gap-2 font-display text-sm font-bold text-white mb-3">
-              <History className="h-4 w-4 text-[#7C5CFF]" /> Historial de experiencia reciente
+              <History className="h-4 w-4 text-[#FFFFFF]" /> Historial de experiencia reciente
             </h3>
             <div className="space-y-2.5">
               {xpHistory.map((tx) => (
-                <div key={tx.id} className="rounded-xl border border-[#232836] bg-[#0D0F14] p-3 flex items-center justify-between">
+                <div key={tx.id} className="rounded-xl border border-[#222226] bg-[#08080A] p-3 flex items-center justify-between">
                   <div>
                     <p className="text-xs font-medium text-white">{tx.label}</p>
-                    <p className="text-[11px] text-[#7B839B]">{formatRelativeTime(tx.createdAt)}</p>
+                    <p className="text-[11px] text-[#71717A]">{formatRelativeTime(tx.createdAt)}</p>
                   </div>
-                  <span className="font-mono text-xs font-bold text-[#B8FF2E]">+{tx.xpDelta} XP</span>
+                  <span className="font-mono text-xs font-bold text-[#FFFFFF]">+{tx.xpDelta} XP</span>
                 </div>
               ))}
             </div>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, KeyRound, Mail, Phone } from 'lucide-react';
@@ -73,14 +73,14 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0A0B0E] px-4 py-12 rq-grid-bg">
+    <div className="flex min-h-screen items-center justify-center bg-[#000000] px-4 py-12 rq-grid-bg">
       <div className="w-full max-w-md rq-card p-6 sm:p-8 shadow-2xl">
         <div className="flex flex-col items-center text-center">
           <Link to="/">
             <RanqniteLogo size="lg" />
           </Link>
           <h1 className="mt-5 font-display text-2xl font-bold text-white">{t('auth.loginTitle')}</h1>
-          <p className="mt-1.5 text-xs text-[#9CA3B8]">{t('auth.loginSubtitle')}</p>
+          <p className="mt-1.5 text-xs text-[#A1A1AA]">{t('auth.loginSubtitle')}</p>
         </div>
 
         {!isSupabaseReady && (
@@ -108,18 +108,18 @@ export const LoginPage: React.FC = () => {
         </div>
 
         <div className="my-5 flex items-center gap-3">
-          <div className="h-px flex-1 bg-[#232836]" />
-          <span className="text-[11px] uppercase tracking-wider text-[#7B839B]">o continúa con</span>
-          <div className="h-px flex-1 bg-[#232836]" />
+          <div className="h-px flex-1 bg-[#222226]" />
+          <span className="text-[11px] uppercase tracking-wider text-[#71717A]">o continúa con</span>
+          <div className="h-px flex-1 bg-[#222226]" />
         </div>
 
         {/* Mode Toggle */}
-        <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-[#0D0F14] p-1 border border-[#232836]">
+        <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-[#08080A] p-1 border border-[#222226]">
           <button
             type="button"
             onClick={() => setMode('email')}
             className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-medium cursor-pointer ${
-              mode === 'email' ? 'bg-[#181B23] text-white' : 'text-[#8E96AD]'
+              mode === 'email' ? 'bg-[#141416] text-white' : 'text-[#A1A1AA]'
             }`}
           >
             <Mail className="h-3.5 w-3.5" /> Email
@@ -128,7 +128,7 @@ export const LoginPage: React.FC = () => {
             type="button"
             onClick={() => setMode('phone')}
             className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-medium cursor-pointer ${
-              mode === 'phone' ? 'bg-[#181B23] text-white' : 'text-[#8E96AD]'
+              mode === 'phone' ? 'bg-[#141416] text-white' : 'text-[#A1A1AA]'
             }`}
           >
             <Phone className="h-3.5 w-3.5" /> Teléfono OTP
@@ -144,20 +144,20 @@ export const LoginPage: React.FC = () => {
         {mode === 'email' ? (
           <form onSubmit={handleEmailLogin} className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5">{t('auth.email')}</label>
+              <label className="block text-xs font-medium text-[#D4D4D8] mb-1.5">{t('auth.email')}</label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="gamer@ranqnite.gg"
-                className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3.5 text-sm text-white placeholder-[#5B6378] focus:border-[#B8FF2E]/60 focus:outline-none"
+                className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3.5 text-sm text-white placeholder-[#5B6378] focus:border-[#FFFFFF]/60 focus:outline-none"
               />
             </div>
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-medium text-[#CBD5E1]">{t('auth.password')}</label>
-                <Link to="/forgot-password" className="text-[11px] text-[#B8FF2E] hover:underline">
+                <label className="text-xs font-medium text-[#D4D4D8]">{t('auth.password')}</label>
+                <Link to="/forgot-password" className="text-[11px] text-[#FFFFFF] hover:underline">
                   {t('auth.forgotPassword')}
                 </Link>
               </div>
@@ -167,7 +167,7 @@ export const LoginPage: React.FC = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3.5 text-sm text-white placeholder-[#5B6378] focus:border-[#B8FF2E]/60 focus:outline-none"
+                className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3.5 text-sm text-white placeholder-[#5B6378] focus:border-[#FFFFFF]/60 focus:outline-none"
               />
             </div>
             <Button type="submit" variant="primary" className="w-full" loading={loading} icon={<KeyRound className="h-4 w-4" />}>
@@ -177,26 +177,26 @@ export const LoginPage: React.FC = () => {
         ) : (
           <form onSubmit={handlePhoneSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5">{t('auth.phone')}</label>
+              <label className="block text-xs font-medium text-[#D4D4D8] mb-1.5">{t('auth.phone')}</label>
               <input
                 type="tel"
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+52 55 1234 5678"
-                className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3.5 text-sm text-white placeholder-[#5B6378] focus:border-[#B8FF2E]/60 focus:outline-none"
+                className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3.5 text-sm text-white placeholder-[#5B6378] focus:border-[#FFFFFF]/60 focus:outline-none"
               />
             </div>
             {otpSent && (
               <div>
-                <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5">Código OTP</label>
+                <label className="block text-xs font-medium text-[#D4D4D8] mb-1.5">Código OTP</label>
                 <input
                   type="text"
                   required
                   value={otpCode}
                   onChange={(e) => setOtpCode(e.target.value)}
                   placeholder="123456"
-                  className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3.5 text-sm text-white focus:border-[#B8FF2E]/60 focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3.5 text-sm text-white focus:border-[#FFFFFF]/60 focus:outline-none"
                 />
               </div>
             )}
@@ -206,9 +206,9 @@ export const LoginPage: React.FC = () => {
           </form>
         )}
 
-        <p className="mt-6 text-center text-xs text-[#8E96AD]">
+        <p className="mt-6 text-center text-xs text-[#A1A1AA]">
           {t('auth.noAccount')}{' '}
-          <Link to="/register" className="font-semibold text-[#B8FF2E] hover:underline">
+          <Link to="/register" className="font-semibold text-[#FFFFFF] hover:underline">
             {t('common.signUp')}
           </Link>
         </p>

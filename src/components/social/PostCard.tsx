@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -60,14 +60,14 @@ export const PostCard: React.FC<{ post: Post }> = ({ post }) => {
             <div className="flex flex-wrap items-center gap-1.5">
               <Link
                 to={`/profile/${post.author.username}`}
-                className="font-display text-sm font-bold text-white hover:text-[#B8FF2E] transition-colors truncate"
+                className="font-display text-sm font-bold text-white hover:text-[#FFFFFF] transition-colors truncate"
               >
                 {post.author.displayName}
               </Link>
-              {post.author.isVerified && <CheckCircle2 className="h-3.5 w-3.5 text-[#B8FF2E]" />}
+              {post.author.isVerified && <CheckCircle2 className="h-3.5 w-3.5 text-[#FFFFFF]" />}
               <RankBadge tier={post.author.rankTier} level={post.author.level} size="sm" />
             </div>
-            <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-[#7B839B]">
+            <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-[#71717A]">
               <span>@{post.author.username} • {formatRelativeTime(post.createdAt)}</span>
               <Link to={`/games/${post.gameSlug}`}>
                 <GameBadge gameSlug={post.gameSlug} gameName={post.gameName} size="xs" />
@@ -78,61 +78,61 @@ export const PostCard: React.FC<{ post: Post }> = ({ post }) => {
 
         <button
           onClick={() => submitReport('post', post.id, `Post de @${post.author.username}`, 'Contenido reportado por usuario')}
-          className="rounded-lg p-1.5 text-[#6B7287] hover:bg-[#1C202B] hover:text-rose-400 transition-colors cursor-pointer"
+          className="rounded-lg p-1.5 text-[#71717A] hover:bg-[#1C202B] hover:text-rose-400 transition-colors cursor-pointer"
           title="Reportar publicación"
         >
           <Flag className="h-3.5 w-3.5" />
         </button>
       </div>
 
-      <p className="mt-3.5 text-sm leading-relaxed text-[#E2E8F0] whitespace-pre-line">{post.content}</p>
+      <p className="mt-3.5 text-sm leading-relaxed text-[#F4F4F5] whitespace-pre-line">{post.content}</p>
 
       {/* Match Summary */}
       {post.matchSummary && (
-        <div className="mt-3.5 flex flex-wrap items-center gap-4 rounded-xl border border-[#B8FF2E]/25 bg-[#B8FF2E]/8 px-4 py-3">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#B8FF2E]">
+        <div className="mt-3.5 flex flex-wrap items-center gap-4 rounded-xl border border-[#FFFFFF]/25 bg-[#FFFFFF]/8 px-4 py-3">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#FFFFFF]">
             <Trophy className="h-4 w-4" />
             <span>{post.matchSummary.placement}</span>
           </div>
-          <span className="text-xs text-[#CBD5E1]">{post.matchSummary.eliminations} Eliminaciones</span>
-          <span className="text-xs text-[#8E96AD]">{post.matchSummary.mode}</span>
+          <span className="text-xs text-[#D4D4D8]">{post.matchSummary.eliminations} Eliminaciones</span>
+          <span className="text-xs text-[#A1A1AA]">{post.matchSummary.mode}</span>
         </div>
       )}
 
       {/* Map Card */}
       {post.mapCode && (
-        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#7C5CFF]/30 bg-[#7C5CFF]/10 px-4 py-3">
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#FFFFFF]/30 bg-[#FFFFFF]/10 px-4 py-3">
           <div className="flex items-center gap-2.5">
-            <MapPin className="h-4 w-4 text-[#A78BFA]" />
+            <MapPin className="h-4 w-4 text-[#D4D4D8]" />
             <div>
               <p className="text-xs font-semibold text-white">{post.mapName || 'Mapa Creativo'}</p>
-              <p className="font-mono text-xs text-[#C4B5FD]">{post.mapCode}</p>
+              <p className="font-mono text-xs text-[#E4E4E7]">{post.mapCode}</p>
             </div>
           </div>
           <button
             onClick={handleCopyMap}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#7C5CFF]/40 bg-[#181B23] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#222634] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#FFFFFF]/40 bg-[#141416] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#222634] cursor-pointer"
           >
-            <Copy className="h-3.5 w-3.5 text-[#B8FF2E]" /> Copiar código
+            <Copy className="h-3.5 w-3.5 text-[#FFFFFF]" /> Copiar código
           </button>
         </div>
       )}
 
       {/* Clip Preview */}
       {post.type === 'clip' && (
-        <div className="mt-3.5 flex items-center justify-between rounded-xl border border-[#232836] bg-gradient-to-r from-[#161A24] to-[#1A1528] p-4">
+        <div className="mt-3.5 flex items-center justify-between rounded-xl border border-[#222226] bg-gradient-to-r from-[#121214] to-[#141416] p-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#B8FF2E]/15 text-[#B8FF2E]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFFFFF]/15 text-[#FFFFFF]">
               <Video className="h-5 w-5" />
             </div>
             <div>
               <p className="text-xs font-semibold text-white">Clip destacado de {post.gameName}</p>
-              <p className="text-[11px] text-[#8E96AD]">Disponible en la sección Clips</p>
+              <p className="text-[11px] text-[#A1A1AA]">Disponible en la sección Clips</p>
             </div>
           </div>
           <Link
             to="/clips"
-            className="rounded-lg border border-[#2A3040] bg-[#12141A] px-3 py-1.5 text-xs font-medium text-[#B8FF2E] hover:bg-[#1C202B]"
+            className="rounded-lg border border-[#2E2E34] bg-[#0B0B0C] px-3 py-1.5 text-xs font-medium text-[#FFFFFF] hover:bg-[#1C202B]"
           >
             Ver clip
           </Link>
@@ -148,25 +148,25 @@ export const PostCard: React.FC<{ post: Post }> = ({ post }) => {
               <button
                 key={opt.id}
                 onClick={() => votePoll(post.id, opt.id)}
-                className="relative w-full overflow-hidden rounded-xl border border-[#232836] bg-[#0D0F14] px-3.5 py-2.5 text-left hover:border-[#32384A] cursor-pointer"
+                className="relative w-full overflow-hidden rounded-xl border border-[#222226] bg-[#08080A] px-3.5 py-2.5 text-left hover:border-[#3F3F46] cursor-pointer"
               >
                 <div
-                  className="absolute inset-y-0 left-0 bg-[#7C5CFF]/20 transition-all duration-300"
+                  className="absolute inset-y-0 left-0 bg-[#FFFFFF]/20 transition-all duration-300"
                   style={{ width: `${pct}%` }}
                 />
                 <div className="relative flex items-center justify-between text-xs">
                   <span className="font-medium text-white">{opt.label}</span>
-                  <span className="font-mono text-[#9CA3B8]">{pct}%</span>
+                  <span className="font-mono text-[#A1A1AA]">{pct}%</span>
                 </div>
               </button>
             );
           })}
-          <p className="text-[11px] text-[#7B839B]">{totalPollVotes} votos totales</p>
+          <p className="text-[11px] text-[#71717A]">{totalPollVotes} votos totales</p>
         </div>
       )}
 
       {/* Actions */}
-      <div className="mt-4 flex items-center justify-between border-t border-[#232836] pt-3 text-xs text-[#8E96AD]">
+      <div className="mt-4 flex items-center justify-between border-t border-[#222226] pt-3 text-xs text-[#A1A1AA]">
         <div className="flex items-center gap-4">
           <motion.button
             whileTap={{ scale: 1.2 }}
@@ -199,26 +199,26 @@ export const PostCard: React.FC<{ post: Post }> = ({ post }) => {
         <button
           onClick={() => toggleSavePost(post.id)}
           className={`inline-flex items-center gap-1 transition-colors cursor-pointer ${
-            post.isSaved ? 'text-[#B8FF2E]' : 'hover:text-white'
+            post.isSaved ? 'text-[#FFFFFF]' : 'hover:text-white'
           }`}
         >
-          <Bookmark className={`h-4 w-4 ${post.isSaved ? 'fill-[#B8FF2E]' : ''}`} />
+          <Bookmark className={`h-4 w-4 ${post.isSaved ? 'fill-[#FFFFFF]' : ''}`} />
           <span>{post.isSaved ? 'Guardado' : 'Guardar'}</span>
         </button>
       </div>
 
       {/* Comments Drawer */}
       {showComments && (
-        <div className="mt-4 border-t border-[#232836] pt-3.5 space-y-3">
+        <div className="mt-4 border-t border-[#222226] pt-3.5 space-y-3">
           {postComments.map((c) => (
-            <div key={c.id} className="flex items-start gap-2.5 rounded-xl bg-[#0D0F14] p-2.5">
+            <div key={c.id} className="flex items-start gap-2.5 rounded-xl bg-[#08080A] p-2.5">
               <Avatar src={c.author.avatarUrl} name={c.author.displayName} size="xs" />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-semibold text-white">{c.author.displayName}</span>
-                  <span className="text-[10px] text-[#7B839B]">{formatRelativeTime(c.createdAt)}</span>
+                  <span className="text-[10px] text-[#71717A]">{formatRelativeTime(c.createdAt)}</span>
                 </div>
-                <p className="mt-0.5 text-xs text-[#CBD5E1]">{c.content}</p>
+                <p className="mt-0.5 text-xs text-[#D4D4D8]">{c.content}</p>
               </div>
             </div>
           ))}
@@ -228,11 +228,11 @@ export const PostCard: React.FC<{ post: Post }> = ({ post }) => {
               value={commentText}
               onChange={(e) => setCommentText(e.target.value)}
               placeholder="Escribe un comentario..."
-              className="h-9 flex-1 rounded-xl border border-[#232836] bg-[#0D0F14] px-3 text-xs text-white focus:border-[#B8FF2E]/60 focus:outline-none"
+              className="h-9 flex-1 rounded-xl border border-[#222226] bg-[#08080A] px-3 text-xs text-white focus:border-[#FFFFFF]/60 focus:outline-none"
             />
             <button
               type="submit"
-              className="inline-flex h-9 items-center justify-center rounded-xl bg-[#B8FF2E] px-3 text-[#0A0B0E] hover:bg-[#C6FF52] cursor-pointer"
+              className="inline-flex h-9 items-center justify-center rounded-xl bg-[#FFFFFF] px-3 text-[#000000] hover:bg-[#E4E4E7] cursor-pointer"
               aria-label="Enviar comentario"
             >
               <Send className="h-3.5 w-3.5" />

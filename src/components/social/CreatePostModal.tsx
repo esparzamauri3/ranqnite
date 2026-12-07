@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useAppData } from '../../contexts/AppDataContext';
 import type { PostType } from '../../types';
 import { Button } from '../ui/Button';
@@ -38,11 +38,11 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({ open, onClose 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5">Tipo de publicación</label>
+            <label className="block text-xs font-medium text-[#D4D4D8] mb-1.5">Tipo de publicación</label>
             <select
               value={type}
               onChange={(e) => setType(e.target.value as PostType)}
-              className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3 text-sm text-white"
+              className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3 text-sm text-white"
             >
               <option value="text">Publicación / Estrategia</option>
               <option value="clip">Clip de videojuego</option>
@@ -52,11 +52,11 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({ open, onClose 
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5">Videojuego</label>
+            <label className="block text-xs font-medium text-[#D4D4D8] mb-1.5">Videojuego</label>
             <select
               value={gameId}
               onChange={(e) => setGameId(e.target.value)}
-              className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3 text-sm text-white"
+              className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3 text-sm text-white"
             >
               {games.map((g) => (
                 <option key={g.id} value={g.id}>{g.name}</option>
@@ -68,35 +68,35 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({ open, onClose 
         {type === 'map' && (
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5">Nombre del mapa</label>
+              <label className="block text-xs font-medium text-[#D4D4D8] mb-1.5">Nombre del mapa</label>
               <input
                 value={mapName}
                 onChange={(e) => setMapName(e.target.value)}
                 placeholder="ej. Box Fight Arena Pro"
-                className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3 text-sm text-white"
+                className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3 text-sm text-white"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5">Código del mapa</label>
+              <label className="block text-xs font-medium text-[#D4D4D8] mb-1.5">Código del mapa</label>
               <input
                 value={mapCode}
                 onChange={(e) => setMapCode(e.target.value)}
                 placeholder="ej. 4829-1034-9912"
-                className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3 font-mono text-sm text-white"
+                className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3 font-mono text-sm text-white"
               />
             </div>
           </div>
         )}
 
         <div>
-          <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5">Contenido</label>
+          <label className="block text-xs font-medium text-[#D4D4D8] mb-1.5">Contenido</label>
           <textarea
             rows={4}
             required
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder="¿Qué quieres compartir hoy con tu comunidad?"
-            className="w-full rounded-xl border border-[#232836] bg-[#0D0F14] p-3 text-sm text-white focus:border-[#B8FF2E]/60 focus:outline-none"
+            className="w-full rounded-xl border border-[#222226] bg-[#08080A] p-3 text-sm text-white focus:border-[#FFFFFF]/60 focus:outline-none"
           />
         </div>
 

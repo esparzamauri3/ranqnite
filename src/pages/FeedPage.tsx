@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+﻿import React, { useMemo, useState } from 'react';
 import { Flame, Plus } from 'lucide-react';
 import { useAppData } from '../contexts/AppDataContext';
 import { AppShell } from '../components/layout/AppShell';
@@ -43,22 +43,22 @@ export const FeedPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="font-display text-2xl font-bold text-white">Feed Social</h1>
-            <p className="text-xs text-[#9CA3B8]">Clips, mapas, resultados de partidas y conversaciones de la comunidad.</p>
+            <p className="text-xs text-[#A1A1AA]">Clips, mapas, resultados de partidas y conversaciones de la comunidad.</p>
           </div>
           <Button variant="primary" icon={<Plus className="h-4 w-4" />} onClick={() => setModalOpen(true)}>
             Nueva publicación
           </Button>
         </div>
 
-        <div className="flex flex-wrap gap-2 border-b border-[#232836] pb-3">
+        <div className="flex flex-wrap gap-2 border-b border-[#222226] pb-3">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`rounded-xl px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 activeTab === tab.id
-                  ? 'bg-[#B8FF2E] text-[#0A0B0E] font-semibold'
-                  : 'bg-[#12141A] text-[#A5ADBE] border border-[#232836] hover:text-white'
+                  ? 'bg-[#FFFFFF] text-[#000000] font-semibold'
+                  : 'bg-[#0B0B0C] text-[#A5ADBE] border border-[#222226] hover:text-white'
               }`}
             >
               {tab.label}

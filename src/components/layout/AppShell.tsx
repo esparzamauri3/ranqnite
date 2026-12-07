@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Bell,
   Compass,
@@ -11,6 +12,7 @@ import {
   Home,
   LogOut,
   Map as MapIcon,
+  Menu,
   MessageSquare,
   Search,
   Settings,
@@ -20,6 +22,7 @@ import {
   User,
   Users,
   Video,
+  X,
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useAppData } from '../../contexts/AppDataContext';
@@ -39,6 +42,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideRightRail = fa
   const { currentProfile, signOut } = useAuth();
   const { games, profiles, squads, communities, notifications, conversations, friendIds } = useAppData();
   const [searchQuery, setSearchQuery] = useState('');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const unreadNotifs = notifications.filter((n) => !n.isRead).length;
   const unreadMsgs = conversations.reduce((acc, c) => acc + c.unreadCount, 0);
@@ -52,6 +56,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideRightRail = fa
     e.preventDefault();
     if (!searchQuery.trim()) return;
     navigate(`/players?q=${encodeURIComponent(searchQuery.trim())}`);
+    setMobileMenuOpen(false);
   };
 
   const navItems = [
@@ -78,38 +83,45 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideRightRail = fa
     .slice(0, 3);
 
   return (
-    <div className="min-h-screen bg-[#0A0B0E] text-[#F4F6FB] flex flex-col">
+    <div className="min-h-dvh bg-black text-white flex flex-col">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#232836] bg-[#0A0B0E]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 lg:px-6">
-          <div className="flex items-center gap-4 lg:hidden">
+      <header className="sticky top-0 z-30 border-b border-[#222226] bg-black/90 backdrop-blur-xl pt-safe">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 lg:px-6">
+          <div className="flex items-center gap-3 lg:hidden">
+            <button
+              onClick={() => setMobileMenuOpen(true)}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#222226] bg-[#0B0B0C] text-white active:scale-95 transition-transform cursor-pointer"
+              aria-label="Abrir menú"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
             <Link to="/dashboard" aria-label="Ranqnite">
               <RanqniteLogo size="sm" />
             </Link>
           </div>
 
           <form onSubmit={handleSearchSubmit} className="hidden sm:flex flex-1 max-w-md relative">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7B839B]" />
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t('common.searchPlaceholder')}
-              className="h-10 w-full rounded-xl border border-[#232836] bg-[#12141A] pl-10 pr-4 text-sm text-white placeholder-[#6B7287] focus:border-[#B8FF2E]/60 focus:outline-none"
+              className="h-10 w-full rounded-full border border-[#222226] bg-[#0B0B0C] pl-10 pr-4 text-sm text-white placeholder-zinc-500 focus:border-white/50 focus:outline-none"
             />
           </form>
 
-          <div className="flex items-center gap-2.5 ml-auto">
-            <div className="relative flex items-center gap-1.5 rounded-xl border border-[#232836] bg-[#12141A] px-2.5 py-1.5">
-              <Globe className="h-3.5 w-3.5 text-[#8E96AD]" />
+          <div className="flex items-center gap-2 ml-auto">
+            <div className="relative flex items-center gap-1.5 rounded-full border border-[#222226] bg-[#0B0B0C] px-3 py-1.5">
+              <Globe className="h-3.5 w-3.5 text-zinc-400" />
               <select
                 aria-label={t('common.language')}
                 value={i18n.language.slice(0, 2)}
                 onChange={(e) => handleLanguageChange(e.target.value as SupportedLanguage)}
-                className="bg-transparent text-xs font-medium text-[#E2E8F0] focus:outline-none cursor-pointer"
+                className="bg-transparent text-xs font-medium text-white focus:outline-none cursor-pointer"
               >
                 {LANGUAGE_OPTIONS.map((opt) => (
-                  <option key={opt.code} value={opt.code} className="bg-[#12141A] text-white">
+                  <option key={opt.code} value={opt.code} className="bg-black text-white">
                     {opt.nativeLabel}
                   </option>
                 ))}
@@ -118,12 +130,12 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideRightRail = fa
 
             <Link
               to="/notifications"
-              className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#232836] bg-[#12141A] text-[#A5ADBE] hover:border-[#32384A] hover:text-white transition-colors"
+              className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#222226] bg-[#0B0B0C] text-zinc-300 hover:border-zinc-500 hover:text-white transition-colors"
               aria-label={t('nav.notifications')}
             >
               <Bell className="h-4 w-4" />
               {unreadNotifs > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#B8FF2E] px-1 text-[10px] font-bold text-[#0A0B0E]">
+                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-black">
                   {unreadNotifs}
                 </span>
               )}
@@ -132,7 +144,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideRightRail = fa
             {currentProfile?.role === 'admin' || currentProfile?.role === 'moderator' ? (
               <Link
                 to="/admin"
-                className="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-[#7C5CFF]/40 bg-[#7C5CFF]/15 px-3 py-1.5 text-xs font-medium text-[#C4B5FD] hover:bg-[#7C5CFF]/25 transition-colors"
+                className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-white/20 transition-colors"
               >
                 <ShieldAlert className="h-3.5 w-3.5" />
                 {t('nav.admin')}
@@ -142,7 +154,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideRightRail = fa
             {currentProfile && (
               <Link
                 to="/profile"
-                className="flex items-center gap-2 rounded-xl border border-[#232836] bg-[#12141A] py-1 pl-1.5 pr-3 hover:border-[#32384A] transition-colors"
+                className="flex items-center gap-2 rounded-full border border-[#222226] bg-[#0B0B0C] py-1 pl-1.5 pr-3 hover:border-zinc-500 transition-colors"
               >
                 <Avatar src={currentProfile.avatarUrl} name={currentProfile.displayName} size="xs" status={currentProfile.availability} />
                 <span className="hidden md:inline text-xs font-medium text-white">{currentProfile.username}</span>
@@ -152,8 +164,97 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideRightRail = fa
         </div>
       </header>
 
+      {/* Mobile Slide-Over Drawer (iPhone & Mobile friendly) */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <div className="fixed inset-0 z-50 lg:hidden">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="fixed inset-0 bg-black/80 backdrop-blur-sm"
+            />
+            <motion.aside
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ type: 'spring', damping: 30, stiffness: 320 }}
+              className="relative z-10 flex h-full w-76 max-w-[85vw] flex-col border-r border-[#222226] bg-[#08080A] p-4 pt-safe pb-safe overflow-y-auto"
+            >
+              <div className="flex items-center justify-between pb-4 border-b border-[#222226]">
+                <RanqniteLogo size="sm" />
+                <button
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#222226] text-zinc-400 hover:text-white cursor-pointer"
+                  aria-label="Cerrar menú"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <form onSubmit={handleSearchSubmit} className="mt-4 relative">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Buscar jugadores..."
+                  className="h-11 w-full rounded-full border border-[#222226] bg-[#111114] pl-10 pr-4 text-base text-white placeholder-zinc-500 focus:border-white/50 focus:outline-none"
+                />
+              </form>
+
+              <nav className="mt-4 flex flex-col gap-1">
+                {navItems.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={({ isActive }) =>
+                        `flex items-center justify-between rounded-full px-4 py-3 text-sm font-medium transition-all ${
+                          isActive
+                            ? 'bg-white text-black font-semibold'
+                            : 'text-zinc-400 hover:bg-[#141416] hover:text-white'
+                        }`
+                      }
+                    >
+                      <span className="flex items-center gap-3">
+                        <Icon className="h-4 w-4 shrink-0" />
+                        <span>{item.label}</span>
+                      </span>
+                      {item.badge ? (
+                        <span className="rounded-full bg-zinc-800 px-2 py-0.5 text-[10px] font-bold text-white">
+                          {item.badge}
+                        </span>
+                      ) : null}
+                    </NavLink>
+                  );
+                })}
+              </nav>
+
+              <div className="mt-auto pt-4 border-t border-[#222226] flex items-center justify-between text-xs text-zinc-400">
+                <Link to="/help" onClick={() => setMobileMenuOpen(false)} className="inline-flex items-center gap-1.5 hover:text-white">
+                  <HelpCircle className="h-4 w-4" /> {t('nav.help')}
+                </Link>
+                <button
+                  onClick={async () => {
+                    await signOut();
+                    navigate('/');
+                  }}
+                  className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white cursor-pointer"
+                >
+                  <LogOut className="h-4 w-4" /> {t('common.signOut')}
+                </button>
+              </div>
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
+
       {/* Main 3-Zone Container */}
-      <div className="mx-auto flex w-full max-w-[1440px] flex-1 gap-6 px-4 py-6 pb-24 lg:px-6 lg:pb-8">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-1 gap-6 px-4 py-6 pb-28 lg:px-6 lg:pb-8">
         {/* Left Navigation Rail */}
         <aside className="hidden lg:flex w-64 shrink-0 flex-col gap-5">
           <div className="px-2">
@@ -170,10 +271,10 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideRightRail = fa
                   key={item.to}
                   to={item.to}
                   className={({ isActive }) =>
-                    `flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
+                    `flex items-center justify-between rounded-full px-4 py-2.5 text-sm font-medium transition-all ${
                       isActive
-                        ? 'bg-[#B8FF2E]/12 text-[#B8FF2E] border border-[#B8FF2E]/25'
-                        : 'text-[#A5ADBE] hover:bg-[#141720] hover:text-white border border-transparent'
+                        ? 'bg-white text-black font-semibold shadow-[0_0_20px_rgba(255,255,255,0.14)]'
+                        : 'text-zinc-400 hover:bg-[#141416] hover:text-white'
                     }`
                   }
                 >
@@ -182,7 +283,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideRightRail = fa
                     <span>{item.label}</span>
                   </span>
                   {item.badge ? (
-                    <span className="rounded-full bg-[#7C5CFF] px-2 py-0.5 text-[10px] font-bold text-white">
+                    <span className="rounded-full bg-zinc-800 px-2 py-0.5 text-[10px] font-bold text-white">
                       {item.badge}
                     </span>
                   ) : null}
@@ -194,8 +295,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideRightRail = fa
           {/* Quick Games */}
           <div className="rq-card p-3.5">
             <div className="mb-2.5 flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#7B839B]">Juegos</span>
-              <Link to="/games" className="text-[11px] text-[#B8FF2E] hover:underline">
+              <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Juegos</span>
+              <Link to="/games" className="text-[11px] text-white hover:underline">
                 Ver todos
               </Link>
             </div>
@@ -206,13 +307,13 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideRightRail = fa
                   <Link
                     key={g.id}
                     to={`/games/${g.slug}`}
-                    className="flex items-center justify-between rounded-lg px-2 py-1.5 text-xs text-[#CBD5E1] hover:bg-[#1A1E29] transition-colors"
+                    className="flex items-center justify-between rounded-lg px-2 py-1.5 text-xs text-zinc-300 hover:bg-[#161618] transition-colors"
                   >
                     <span className="flex items-center gap-2">
                       <img src={g.logoUrl} alt="" className="h-3.5 w-3.5 object-contain shrink-0" />
                       {g.name}
                     </span>
-                    <span className="font-mono text-[10px] text-[#7B839B]">{realSquadCount}</span>
+                    <span className="font-mono text-[10px] text-zinc-500">{realSquadCount}</span>
                   </Link>
                 );
               })}
@@ -222,20 +323,20 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideRightRail = fa
           {/* Quick Communities */}
           <div className="rq-card p-3.5">
             <div className="mb-2.5 flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#7B839B]">Comunidades</span>
-              <Link to="/communities" className="text-[11px] text-[#B8FF2E] hover:underline">
+              <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Comunidades</span>
+              <Link to="/communities" className="text-[11px] text-white hover:underline">
                 Explorar
               </Link>
             </div>
             <div className="flex flex-col gap-1.5">
               {communities.length === 0 ? (
-                <p className="px-2 py-1 text-[11px] text-[#6B7287]">Aún no hay comunidades.</p>
+                <p className="px-2 py-1 text-[11px] text-zinc-500">Aún no hay comunidades.</p>
               ) : (
                 communities.slice(0, 3).map((c) => (
                   <Link
                     key={c.id}
                     to={`/communities/${c.slug}`}
-                    className="truncate rounded-lg px-2 py-1.5 text-xs text-[#CBD5E1] hover:bg-[#1A1E29] transition-colors"
+                    className="truncate rounded-lg px-2 py-1.5 text-xs text-zinc-300 hover:bg-[#161618] transition-colors"
                   >
                     # {c.name}
                   </Link>
@@ -245,7 +346,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideRightRail = fa
           </div>
 
           {/* Help & Sign Out */}
-          <div className="mt-auto flex items-center justify-between border-t border-[#232836] pt-4 px-2 text-xs text-[#8E96AD]">
+          <div className="mt-auto flex items-center justify-between border-t border-[#222226] pt-4 px-2 text-xs text-zinc-400">
             <Link to="/help" className="inline-flex items-center gap-1.5 hover:text-white">
               <HelpCircle className="h-3.5 w-3.5" />
               {t('nav.help')}
@@ -255,7 +356,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideRightRail = fa
                 await signOut();
                 navigate('/');
               }}
-              className="inline-flex items-center gap-1.5 text-rose-400/90 hover:text-rose-300 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white cursor-pointer"
             >
               <LogOut className="h-3.5 w-3.5" />
               {t('common.signOut')}
@@ -274,28 +375,28 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideRightRail = fa
             {/* Online Friends */}
             <div className="rq-card p-4">
               <div className="mb-3 flex items-center justify-between">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#8E96AD]">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
                   Amigos conectados ({onlineFriends.length})
                 </h3>
-                <Link to="/messages" className="text-[11px] text-[#B8FF2E] hover:underline">
+                <Link to="/messages" className="text-[11px] text-white hover:underline">
                   Chat
                 </Link>
               </div>
               <div className="flex flex-col gap-2.5">
                 {onlineFriends.length === 0 ? (
-                  <p className="text-xs text-[#6B7287]">Ningún amigo conectado ahora mismo.</p>
+                  <p className="text-xs text-zinc-500">Ningún amigo conectado ahora mismo.</p>
                 ) : (
                   onlineFriends.map((friend) => (
                     <Link
                       key={friend.id}
                       to={`/profile/${friend.username}`}
-                      className="flex items-center justify-between rounded-xl p-1.5 hover:bg-[#181B23] transition-colors"
+                      className="flex items-center justify-between rounded-xl p-1.5 hover:bg-[#161618] transition-colors"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <Avatar src={friend.avatarUrl} name={friend.displayName} size="sm" status={friend.availability} />
                         <div className="min-w-0">
                           <p className="truncate text-xs font-semibold text-white">{friend.displayName}</p>
-                          <p className="truncate text-[11px] text-[#8E96AD]">
+                          <p className="truncate text-[11px] text-zinc-400">
                             {friend.games[0]?.gameName ?? 'Ranqnite'}
                           </p>
                         </div>
@@ -310,31 +411,31 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideRightRail = fa
             {/* Active Squads */}
             <div className="rq-card p-4">
               <div className="mb-3 flex items-center justify-between">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#8E96AD]">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
                   Equipos disponibles
                 </h3>
-                <Link to="/squads" className="text-[11px] text-[#B8FF2E] hover:underline">
+                <Link to="/squads" className="text-[11px] text-white hover:underline">
                   Ver todos
                 </Link>
               </div>
               <div className="flex flex-col gap-2.5">
                 {squads.length === 0 ? (
-                  <p className="text-xs text-[#6B7287]">No hay equipos abiertos en este momento.</p>
+                  <p className="text-xs text-zinc-500">No hay equipos abiertos en este momento.</p>
                 ) : (
                   squads.slice(0, 3).map((sq) => (
                     <Link
                       key={sq.id}
                       to="/squads"
-                      className="rounded-xl border border-[#232836] bg-[#161922] p-3 hover:border-[#32384A] transition-colors"
+                      className="rounded-xl border border-[#222226] bg-[#141416] p-3 hover:border-zinc-500 transition-colors"
                     >
-                      <div className="flex items-center justify-between text-[11px] text-[#8E96AD]">
-                        <span className="font-semibold text-[#B8FF2E]">{sq.gameName}</span>
+                      <div className="flex items-center justify-between text-[11px] text-zinc-400">
+                        <span className="font-semibold text-white">{sq.gameName}</span>
                         <span>
                           {sq.currentPlayers}/{sq.playersNeeded} jugadores
                         </span>
                       </div>
                       <p className="mt-1 line-clamp-1 text-xs font-semibold text-white">{sq.title}</p>
-                      <p className="mt-0.5 text-[11px] text-[#7B839B]">
+                      <p className="mt-0.5 text-[11px] text-zinc-500">
                         {sq.region} • {sq.desiredRank}
                       </p>
                     </Link>
@@ -346,28 +447,28 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideRightRail = fa
             {/* Recommended Players */}
             <div className="rq-card p-4">
               <div className="mb-3 flex items-center justify-between">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#8E96AD]">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
                   Jugadores recomendados
                 </h3>
-                <Link to="/players" className="text-[11px] text-[#B8FF2E] hover:underline">
+                <Link to="/players" className="text-[11px] text-white hover:underline">
                   Descubrir
                 </Link>
               </div>
               <div className="flex flex-col gap-2.5">
                 {recommendedPlayers.length === 0 ? (
-                  <p className="text-xs text-[#6B7287]">Todavía no hay otros jugadores registrados.</p>
+                  <p className="text-xs text-zinc-500">Todavía no hay otros jugadores registrados.</p>
                 ) : (
                   recommendedPlayers.map((pl) => (
                     <Link
                       key={pl.id}
                       to={`/profile/${pl.username}`}
-                      className="flex items-center justify-between rounded-xl p-1.5 hover:bg-[#181B23] transition-colors"
+                      className="flex items-center justify-between rounded-xl p-1.5 hover:bg-[#161618] transition-colors"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <Avatar src={pl.avatarUrl} name={pl.displayName} size="sm" status={pl.availability} />
                         <div className="min-w-0">
                           <p className="truncate text-xs font-semibold text-white">{pl.displayName}</p>
-                          <p className="truncate text-[11px] text-[#8E96AD]">
+                          <p className="truncate text-[11px] text-zinc-400">
                             {pl.region} • {pl.games[0]?.inGameRank ?? 'Ranqnite'}
                           </p>
                         </div>
@@ -382,9 +483,9 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideRightRail = fa
         )}
       </div>
 
-      {/* Mobile Bottom Navigation */}
+      {/* Mobile Bottom Navigation (iPhone Safe Area) */}
       <nav
-        className="fixed bottom-0 inset-x-0 z-30 flex items-center justify-around border-t border-[#232836] bg-[#0A0B0E]/95 py-2 backdrop-blur-md lg:hidden"
+        className="fixed bottom-0 inset-x-0 z-30 flex items-center justify-around border-t border-[#222226] bg-black/95 pt-2 pb-safe backdrop-blur-xl lg:hidden"
         aria-label="Navegación móvil"
       >
         {[
@@ -400,8 +501,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideRightRail = fa
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-medium ${
-                  isActive ? 'text-[#B8FF2E]' : 'text-[#8E96AD]'
+                `flex min-h-[44px] min-w-[54px] flex-col items-center justify-center gap-0.5 px-2 py-1 text-[10px] font-medium transition-colors ${
+                  isActive ? 'text-white font-semibold' : 'text-zinc-500'
                 }`
               }
             >

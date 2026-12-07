@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Check, ChevronRight, Gamepad2, Globe, Mic, Sparkles } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
@@ -62,54 +62,54 @@ export const OnboardingPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0A0B0E] px-4 py-10 rq-grid-bg flex items-center justify-center">
+    <div className="min-h-screen bg-[#000000] px-4 py-10 rq-grid-bg flex items-center justify-center">
       <div className="w-full max-w-2xl rq-card p-6 sm:p-8 shadow-2xl">
-        <div className="flex items-center justify-between border-b border-[#232836] pb-4">
+        <div className="flex items-center justify-between border-b border-[#222226] pb-4">
           <RanqniteLogo size="sm" />
-          <div className="flex items-center gap-2 text-xs font-mono text-[#8E96AD]">
-            <span className={step >= 1 ? 'text-[#B8FF2E]' : ''}>01 Identidad</span>
+          <div className="flex items-center gap-2 text-xs font-mono text-[#A1A1AA]">
+            <span className={step >= 1 ? 'text-[#FFFFFF]' : ''}>01 Identidad</span>
             <span>/</span>
-            <span className={step >= 2 ? 'text-[#B8FF2E]' : ''}>02 Juegos</span>
+            <span className={step >= 2 ? 'text-[#FFFFFF]' : ''}>02 Juegos</span>
             <span>/</span>
-            <span className={step >= 3 ? 'text-[#B8FF2E]' : ''}>03 Estilo</span>
+            <span className={step >= 3 ? 'text-[#FFFFFF]' : ''}>03 Estilo</span>
           </div>
         </div>
 
         {step === 1 && (
           <div className="mt-6 space-y-4">
             <h1 className="font-display text-2xl font-bold text-white">Crea tu identidad gamer</h1>
-            <p className="text-xs text-[#9CA3B8]">Elige tu nombre único y tu región para conectarte con jugadores cercanos.</p>
+            <p className="text-xs text-[#A1A1AA]">Elige tu nombre único y tu región para conectarte con jugadores cercanos.</p>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5">Nombre de usuario único *</label>
+                <label className="block text-xs font-medium text-[#D4D4D8] mb-1.5">Nombre de usuario único *</label>
                 <input
                   value={username}
                   onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ''))}
                   placeholder="ej. tu_usuario"
-                  className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3.5 text-sm text-white focus:border-[#B8FF2E]/60 focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3.5 text-sm text-white focus:border-[#FFFFFF]/60 focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5">Nombre visible *</label>
+                <label className="block text-xs font-medium text-[#D4D4D8] mb-1.5">Nombre visible *</label>
                 <input
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="Tu nombre o apodo"
-                  className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3.5 text-sm text-white focus:border-[#B8FF2E]/60 focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3.5 text-sm text-white focus:border-[#FFFFFF]/60 focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5 flex items-center gap-1.5">
-                  <Globe className="h-3.5 w-3.5 text-[#B8FF2E]" /> Región manual
+                <label className="block text-xs font-medium text-[#D4D4D8] mb-1.5 flex items-center gap-1.5">
+                  <Globe className="h-3.5 w-3.5 text-[#FFFFFF]" /> Región manual
                 </label>
                 <select
                   value={region}
                   onChange={(e) => setRegion(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3 text-sm text-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3 text-sm text-white focus:outline-none"
                 >
                   {REGIONS.map((r) => (
                     <option key={r} value={r}>{r}</option>
@@ -117,11 +117,11 @@ export const OnboardingPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5">Idioma principal</label>
+                <label className="block text-xs font-medium text-[#D4D4D8] mb-1.5">Idioma principal</label>
                 <select
                   value={language}
                   onChange={(e) => setLanguage(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3 text-sm text-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3 text-sm text-white focus:outline-none"
                 >
                   <option value="es">Español</option>
                   <option value="en">English</option>
@@ -145,9 +145,9 @@ export const OnboardingPage: React.FC = () => {
           <div className="mt-6 space-y-5">
             <div>
               <h1 className="font-display text-2xl font-bold text-white flex items-center gap-2">
-                <Gamepad2 className="h-6 w-6 text-[#B8FF2E]" /> Tus juegos y plataformas
+                <Gamepad2 className="h-6 w-6 text-[#FFFFFF]" /> Tus juegos y plataformas
               </h1>
-              <p className="text-xs text-[#9CA3B8]">Selecciona los títulos que juegas habitualmente.</p>
+              <p className="text-xs text-[#A1A1AA]">Selecciona los títulos que juegas habitualmente.</p>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -160,22 +160,22 @@ export const OnboardingPage: React.FC = () => {
                     onClick={() => toggleGame(g.id)}
                     className={`flex items-center justify-between rounded-xl border p-3 text-left text-xs font-medium transition-all cursor-pointer ${
                       active
-                        ? 'border-[#B8FF2E] bg-[#B8FF2E]/12 text-white'
-                        : 'border-[#232836] bg-[#0D0F14] text-[#A5ADBE] hover:border-[#32384A]'
+                        ? 'border-[#FFFFFF] bg-[#FFFFFF]/12 text-white'
+                        : 'border-[#222226] bg-[#08080A] text-[#A5ADBE] hover:border-[#3F3F46]'
                     }`}
                   >
                     <span className="flex items-center gap-2 min-w-0">
                       <img src={g.logoUrl} alt="" className="h-4 w-4 object-contain shrink-0" />
                       <span className="truncate">{g.name}</span>
                     </span>
-                    {active && <Check className="h-3.5 w-3.5 text-[#B8FF2E] shrink-0" />}
+                    {active && <Check className="h-3.5 w-3.5 text-[#FFFFFF] shrink-0" />}
                   </button>
                 );
               })}
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#CBD5E1] mb-2">Plataformas</label>
+              <label className="block text-xs font-medium text-[#D4D4D8] mb-2">Plataformas</label>
               <div className="flex flex-wrap gap-2">
                 {PLATFORMS.map((p) => {
                   const active = selectedPlatforms.includes(p);
@@ -186,8 +186,8 @@ export const OnboardingPage: React.FC = () => {
                       onClick={() => togglePlatform(p)}
                       className={`rounded-lg border px-3 py-1.5 text-xs font-medium cursor-pointer ${
                         active
-                          ? 'border-[#7C5CFF] bg-[#7C5CFF]/20 text-white'
-                          : 'border-[#232836] bg-[#0D0F14] text-[#9CA3B8]'
+                          ? 'border-[#FFFFFF] bg-[#FFFFFF]/20 text-white'
+                          : 'border-[#222226] bg-[#08080A] text-[#A1A1AA]'
                       }`}
                     >
                       {p}
@@ -209,17 +209,17 @@ export const OnboardingPage: React.FC = () => {
         {step === 3 && (
           <div className="mt-6 space-y-4">
             <h1 className="font-display text-2xl font-bold text-white flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-[#B8FF2E]" /> Estilo y disponibilidad
+              <Sparkles className="h-5 w-5 text-[#FFFFFF]" /> Estilo y disponibilidad
             </h1>
-            <p className="text-xs text-[#9CA3B8]">Estos datos son opcionales; puedes omitirlos y completarlos más tarde.</p>
+            <p className="text-xs text-[#A1A1AA]">Estos datos son opcionales; puedes omitirlos y completarlos más tarde.</p>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5">Estilo de juego</label>
+                <label className="block text-xs font-medium text-[#D4D4D8] mb-1.5">Estilo de juego</label>
                 <select
                   value={playstyle}
                   onChange={(e) => setPlaystyle(e.target.value as Playstyle)}
-                  className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3 text-sm text-white"
+                  className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3 text-sm text-white"
                 >
                   <option value="competitive">Competitivo</option>
                   <option value="tactical">Táctico</option>
@@ -229,13 +229,13 @@ export const OnboardingPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5 flex items-center gap-1.5">
-                  <Mic className="h-3.5 w-3.5 text-[#B8FF2E]" /> Preferencia de micrófono
+                <label className="block text-xs font-medium text-[#D4D4D8] mb-1.5 flex items-center gap-1.5">
+                  <Mic className="h-3.5 w-3.5 text-[#FFFFFF]" /> Preferencia de micrófono
                 </label>
                 <select
                   value={micPreference}
                   onChange={(e) => setMicPreference(e.target.value as MicPreference)}
-                  className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3 text-sm text-white"
+                  className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3 text-sm text-white"
                 >
                   <option value="always">Siempre con micrófono</option>
                   <option value="sometimes">A veces</option>
@@ -245,23 +245,23 @@ export const OnboardingPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5">Horario habitual (opcional)</label>
+              <label className="block text-xs font-medium text-[#D4D4D8] mb-1.5">Horario habitual (opcional)</label>
               <input
                 value={schedule}
                 onChange={(e) => setSchedule(e.target.value)}
                 placeholder="ej. 19:00 - 23:00"
-                className="h-10 w-full rounded-xl border border-[#232836] bg-[#0D0F14] px-3.5 text-sm text-white"
+                className="h-10 w-full rounded-xl border border-[#222226] bg-[#08080A] px-3.5 text-sm text-white"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5">Descripción breve (opcional)</label>
+              <label className="block text-xs font-medium text-[#D4D4D8] mb-1.5">Descripción breve (opcional)</label>
               <textarea
                 rows={3}
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
                 placeholder="Cuéntale a otros jugadores qué modos prefieres y qué buscas en un escuadrón..."
-                className="w-full rounded-xl border border-[#232836] bg-[#0D0F14] p-3 text-sm text-white focus:border-[#B8FF2E]/60 focus:outline-none"
+                className="w-full rounded-xl border border-[#222226] bg-[#08080A] p-3 text-sm text-white focus:border-[#FFFFFF]/60 focus:outline-none"
               />
             </div>
 
